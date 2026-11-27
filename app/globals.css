@@ -1,4 +1,4 @@
-
+﻿
 @import "tailwindcss";
 
 /* ========================================
@@ -190,7 +190,7 @@ html.light [class~="hover:bg-slate-800"]:hover {
   bottom: -150px;
   right: 20%;
   background: rgba(213, 173, 98, 0.12);
-  filter: blur(45px);
+  filter: blur(24px);
   animation: admin-glow 7s ease-in-out infinite alternate;
 }
 
@@ -436,8 +436,8 @@ html.light .admin-sidebar > div:first-child h2 {
   border: 1px solid rgba(226, 232, 240, 0.9);
   border-radius: 24px;
   background: var(--admin-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
   box-shadow: 0 10px 30px rgba(23, 33, 61, 0.045);
   transition:
     transform 0.25s ease,
@@ -906,10 +906,8 @@ button:not(:disabled) {
   .admin-premium-card,
   .admin-stat-card,
   .admin-hero,
-  article,
   [data-tilt="true"] {
     transform-style: preserve-3d;
-    will-change: transform;
     transition:
       transform .18s ease-out,
       box-shadow .25s ease,
@@ -918,7 +916,6 @@ button:not(:disabled) {
 
   .admin-premium-card:hover,
   .admin-stat-card:hover,
-  article:hover,
   [data-tilt="true"]:hover {
     box-shadow:
       0 18px 42px rgba(23, 33, 61, .12),
@@ -956,8 +953,8 @@ a[href],
 [role="button"] {
   -webkit-tap-highlight-color: transparent;
   transition:
-    transform .22s cubic-bezier(.2,.8,.2,1),
-    box-shadow .22s ease,
+    transform .16s ease-out,
+    box-shadow .18s ease,
     filter .22s ease;
 }
 
@@ -1014,7 +1011,6 @@ a[href],
 
   .admin-premium-card:active,
   .admin-stat-card:active,
-  article:active,
   [data-tilt="true"]:active {
     box-shadow: 0 10px 25px rgba(23, 33, 61, .12);
   }
@@ -1085,7 +1081,8 @@ body::before {
       transparent 51px 90px
     );
   background-size: 150% 150%;
-  animation: durant-living-waves 24s ease-in-out infinite alternate;
+  transform: translate3d(0, 0, 0);
+  animation: durant-living-waves 36s ease-in-out infinite alternate;
 }
 
 /* Floating golden particles and subtle geometric grid */
@@ -1106,7 +1103,8 @@ body::after {
     90px 110px,
     center center,
     center center;
-  animation: durant-particles-drift 35s linear infinite;
+  transform: translate3d(0, 0, 0);
+  animation: durant-particles-drift 55s linear infinite;
 }
 
 /* Dark theme adjustment */
@@ -1136,33 +1134,22 @@ html.dark body::after {
 /* Motion */
 @keyframes durant-living-waves {
   0% {
-    background-position: 0% 0%;
-    transform: scale(1);
+    transform: translate3d(-1%, 0, 0) scale(1);
   }
   50% {
-    background-position: 50% 40%;
-    transform: scale(1.04);
+    transform: translate3d(1%, -1%, 0) scale(1.025);
   }
   100% {
-    background-position: 100% 80%;
-    transform: scale(1);
+    transform: translate3d(-1%, 0, 0) scale(1);
   }
 }
 
 @keyframes durant-particles-drift {
   from {
-    background-position:
-      20px 30px,
-      90px 110px,
-      center center,
-      center center;
+    transform: translate3d(0, 0, 0);
   }
   to {
-    background-position:
-      190px 230px,
-      -140px 330px,
-      center center,
-      center center;
+    transform: translate3d(30px, 35px, 0);
   }
 }
 
@@ -1177,7 +1164,7 @@ html.dark body::after {
 /* Keep the background lightweight on small screens */
 @media (max-width: 640px) {
   body::before {
-    animation-duration: 35s;
+    animation-duration: 50s;
   }
 
   body::after {
@@ -1185,3 +1172,4 @@ html.dark body::after {
     background-size: 210px 230px, 260px 250px, 70px 70px, 70px 70px;
   }
 }
+

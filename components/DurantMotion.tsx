@@ -1,21 +1,28 @@
-﻿"use client";
+﻿
+"use client";
 
 import { useEffect } from "react";
 
 export default function DurantMotion() {
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    );
 
     if (reduceMotion.matches) return;
 
     const cardSelector =
-      ".admin-premium-card, .admin-stat-card, .admin-hero, article, [data-tilt='true']";
+      ".admin-premium-card, .admin-stat-card, .admin-hero, [data-tilt='true']";
+
+    const revealSelector =
+      "main section, main article, .admin-premium-card, .admin-stat-card, .admin-hero";
 
     const isProtected = (element: HTMLElement) =>
-      !!(
-        element.closest("#durant-student-sidebar, aside, .durant-welcome") ||
-        element.querySelector("#durant-student-sidebar, aside")
+      !!element.closest(
+        "#durant-student-sidebar, aside, .durant-welcome"
       );
 
     const resetCard = (card: HTMLElement) => {
@@ -25,18 +32,17 @@ export default function DurantMotion() {
     };
 
     let activeCard: HTMLElement | null = null;
+    let latestPointer: PointerEvent | null = null;
+    let pointerFrame = 0;
+    let mutationFrame = 0;
 
-    const onPointerMove = (event: PointerEvent) => {
-      if (!finePointer.matches || event.pointerType === "touch") return;
+    const updateCard = () => {
+      pointerFrame = 0;
 
-      document.documentElement.style.setProperty(
-        "--durant-pointer-x",
-        `${event.clientX}px`
-      );
-      document.documentElement.style.setProperty(
-        "--durant-pointer-y",
-        `${event.clientY}px`
-      );
+      const event = latestPointer;
+      latestPointer = null;
+
+      if (!event || !finePointer.matches) return;
 
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -49,25 +55,43 @@ export default function DurantMotion() {
       }
 
       if (!card || isProtected(card)) {
-        if (card) resetCard(card);
         return;
       }
 
       activeCard = card;
 
       const rect = card.getBoundingClientRect();
+
       if (!rect.width || !rect.height) return;
 
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
+      const x = Math.max(
+        0,
+        Math.min(1, (event.clientX - rect.left) / rect.width)
+      );
+
+      const y = Math.max(
+        0,
+        Math.min(1, (event.clientY - rect.top) / rect.height)
+      );
 
       const rotateY = (x - 0.5) * 7;
       const rotateX = (0.5 - y) * 7;
 
       card.style.setProperty("--durant-card-x", `${x * 100}%`);
       card.style.setProperty("--durant-card-y", `${y * 100}%`);
+
       card.style.transform =
         `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (!finePointer.matches || event.pointerType === "touch") return;
+
+      latestPointer = event;
+
+      if (!pointerFrame) {
+        pointerFrame = requestAnimationFrame(updateCard);
+      }
     };
 
     const onPointerOut = (event: PointerEvent) => {
@@ -84,18 +108,27 @@ export default function DurantMotion() {
       }
 
       resetCard(card);
-      if (activeCard === card) activeCard = null;
-    };
 
-    // لا نستخدم main > div حتى لا نضيف reveal إلى حاوية التخطيط
-    // التي قد تحتوي القائمة الجانبية.
-    const revealSelector =
-      "main section, main article, .admin-premium-card, .admin-stat-card, .admin-hero";
+      if (activeCard === card) {
+        activeCard = null;
+      }
+    };
 
     let revealObserver: IntersectionObserver | null = null;
 
     const prepareReveal = (root: ParentNode) => {
       if (!revealObserver) return;
+
+      if (
+        root instanceof HTMLElement &&
+        root.matches(revealSelector) &&
+        !isProtected(root) &&
+        root.dataset.durantReveal !== "done"
+      ) {
+        root.dataset.durantReveal = "done";
+        root.classList.add("durant-reveal");
+        revealObserver.observe(root);
+      }
 
       root.querySelectorAll(revealSelector).forEach((element) => {
         if (!(element instanceof HTMLElement)) return;
@@ -108,6 +141,8 @@ export default function DurantMotion() {
       });
     };
 
+    let mutationObserver: MutationObserver | null = null;
+
     if ("IntersectionObserver" in window) {
       revealObserver = new IntersectionObserver(
         (entries) => {
@@ -118,22 +153,35 @@ export default function DurantMotion() {
             revealObserver?.unobserve(entry.target);
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -35px 0px" }
+        {
+          threshold: 0.08,
+          rootMargin: "0px 0px -35px 0px",
+        }
       );
 
       prepareReveal(document);
 
-      const mutationObserver = new MutationObserver((records) => {
+      const pendingNodes = new Set<HTMLElement>();
+
+      mutationObserver = new MutationObserver((records) => {
         records.forEach((record) => {
           record.addedNodes.forEach((node) => {
-            if (!(node instanceof HTMLElement)) return;
-
-            prepareReveal(node);
-
-            if (node.matches(revealSelector)) {
-              prepareReveal(node.parentElement ?? document);
+            if (node instanceof HTMLElement) {
+              pendingNodes.add(node);
             }
           });
+        });
+
+        if (mutationFrame || pendingNodes.size === 0) return;
+
+        mutationFrame = requestAnimationFrame(() => {
+          mutationFrame = 0;
+
+          pendingNodes.forEach((node) => {
+            prepareReveal(node);
+          });
+
+          pendingNodes.clear();
         });
       });
 
@@ -141,33 +189,34 @@ export default function DurantMotion() {
         childList: true,
         subtree: true,
       });
-
-      document.addEventListener("pointermove", onPointerMove, {
-        passive: true,
-      });
-      document.addEventListener("pointerout", onPointerOut);
-
-      return () => {
-        document.removeEventListener("pointermove", onPointerMove);
-        document.removeEventListener("pointerout", onPointerOut);
-        mutationObserver.disconnect();
-        revealObserver?.disconnect();
-
-        if (activeCard) resetCard(activeCard);
-        document.documentElement.style.removeProperty("--durant-pointer-x");
-        document.documentElement.style.removeProperty("--durant-pointer-y");
-      };
     }
 
     document.addEventListener("pointermove", onPointerMove, {
       passive: true,
     });
-    document.addEventListener("pointerout", onPointerOut);
+
+    document.addEventListener("pointerout", onPointerOut, {
+      passive: true,
+    });
 
     return () => {
       document.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerout", onPointerOut);
+
+      mutationObserver?.disconnect();
+      revealObserver?.disconnect();
+
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      if (mutationFrame) cancelAnimationFrame(mutationFrame);
+
       if (activeCard) resetCard(activeCard);
+
+      document.documentElement.style.removeProperty(
+        "--durant-pointer-x"
+      );
+      document.documentElement.style.removeProperty(
+        "--durant-pointer-y"
+      );
     };
   }, []);
 
