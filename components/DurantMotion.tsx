@@ -31,20 +31,24 @@ export default function DurantMotion() {
     };
 
     let activeCard: HTMLElement | null = null;
-    let pendingPointer: PointerEvent | null = null;
     let pointerFrame = 0;
     let revealFrame = 0;
 
-    const updatePointer = () => {
+    let pointerX = 0;
+    let pointerY = 0;
+    let pointerTarget: EventTarget | null = null;
+
+    const updateTilt = () => {
       pointerFrame = 0;
 
-      const event = pendingPointer;
-      pendingPointer = null;
+      if (!finePointer.matches) return;
 
-      if (!event || !finePointer.matches) return;
-
-      const target = event.target;
-      if (!(target instanceof Element)) return;
+      const target = pointerTarget;
+      if (!(target instanceof Element)) {
+        if (activeCard) resetCard(activeCard);
+        activeCard = null;
+        return;
+      }
 
       const card = target.closest<HTMLElement>(cardSelector);
 
@@ -63,8 +67,8 @@ export default function DurantMotion() {
       const rect = card.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
 
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
+      const x = (pointerX - rect.left) / rect.width;
+      const y = (pointerY - rect.top) / rect.height;
 
       const rotateY = (x - 0.5) * 7;
       const rotateX = (0.5 - y) * 7;
@@ -79,10 +83,12 @@ export default function DurantMotion() {
     const onPointerMove = (event: PointerEvent) => {
       if (!finePointer.matches || event.pointerType === "touch") return;
 
-      pendingPointer = event;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      pointerTarget = event.target;
 
       if (!pointerFrame) {
-        pointerFrame = requestAnimationFrame(updatePointer);
+        pointerFrame = requestAnimationFrame(updateTilt);
       }
     };
 
@@ -131,16 +137,12 @@ export default function DurantMotion() {
       });
     };
 
-    let mutationObserver: MutationObserver | null = null;
     const pendingNodes = new Set<HTMLElement>();
 
-    const flushNewNodes = () => {
+    const flushAddedNodes = () => {
       revealFrame = 0;
 
-      pendingNodes.forEach((node) => {
-        prepareReveal(node);
-      });
-
+      pendingNodes.forEach((node) => prepareReveal(node));
       pendingNodes.clear();
     };
 
@@ -161,35 +163,36 @@ export default function DurantMotion() {
       );
 
       prepareReveal(document);
+    }
 
-      mutationObserver = new MutationObserver((records) => {
-        records.forEach((record) => {
-          record.addedNodes.forEach((node) => {
-            if (node instanceof HTMLElement) {
-              pendingNodes.add(node);
+    const mutationObserver =
+      revealObserver && "MutationObserver" in window
+        ? new MutationObserver((records) => {
+            records.forEach((record) => {
+              record.addedNodes.forEach((node) => {
+                if (node instanceof HTMLElement) {
+                  pendingNodes.add(node);
+                }
+              });
+            });
+
+            if (pendingNodes.size && !revealFrame) {
+              revealFrame = requestAnimationFrame(flushAddedNodes);
             }
-          });
-        });
+          })
+        : null;
 
-        if (pendingNodes.size && !revealFrame) {
-          revealFrame = requestAnimationFrame(flushNewNodes);
-        }
-      });
+    mutationObserver?.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
 
-      mutationObserver.observe(document.body, {
-        childList: true,
-        subtree: true,
-      });
-    }
-
-    if (finePointer.matches) {
-      document.addEventListener("pointermove", onPointerMove, {
-        passive: true,
-      });
-      document.addEventListener("pointerout", onPointerOut, {
-        passive: true,
-      });
-    }
+    document.addEventListener("pointermove", onPointerMove, {
+      passive: true,
+    });
+    document.addEventListener("pointerout", onPointerOut, {
+      passive: true,
+    });
 
     return () => {
       document.removeEventListener("pointermove", onPointerMove);
