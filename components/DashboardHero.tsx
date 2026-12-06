@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 type Props = {
@@ -22,7 +22,7 @@ const slides = [
     visual: "🎓",
     label: "YOUR FUTURE",
     accent: "from-[#101b35] via-[#203d68] to-[#17213d]",
-    glow: "rgba(96,165,250,.32)",
+    glow: "rgba(96,165,250,.42)",
   },
   {
     id: 2,
@@ -35,7 +35,7 @@ const slides = [
     visual: "📚",
     label: "KEEP GROWING",
     accent: "from-[#101d32] via-[#245477] to-[#17213d]",
-    glow: "rgba(56,189,248,.32)",
+    glow: "rgba(56,189,248,.42)",
   },
   {
     id: 3,
@@ -48,7 +48,7 @@ const slides = [
     visual: "🌍",
     label: "EXPLORE MORE",
     accent: "from-[#151d3a] via-[#344b76] to-[#17213d]",
-    glow: "rgba(129,140,248,.32)",
+    glow: "rgba(129,140,248,.42)",
   },
   {
     id: 4,
@@ -61,7 +61,7 @@ const slides = [
     visual: "🏆",
     label: "DREAM BIG",
     accent: "from-[#111d38] via-[#315078] to-[#17213d]",
-    glow: "rgba(34,211,238,.32)",
+    glow: "rgba(34,211,238,.42)",
   },
   {
     id: 5,
@@ -74,7 +74,7 @@ const slides = [
     visual: "✨",
     label: "DURANT EXPERIENCE",
     accent: "from-[#101a35] via-[#284a70] to-[#17213d]",
-    glow: "rgba(147,197,253,.32)",
+    glow: "rgba(147,197,253,.42)",
   },
 ];
 
@@ -95,6 +95,7 @@ export default function DashboardHero({
   isArabic,
 }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const touchStart = useRef<number | null>(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -112,48 +113,73 @@ export default function DashboardHero({
     );
   }
 
-  const visualPosition = isArabic
-    ? { left: 0, right: "auto" }
-    : { right: 0, left: "auto" };
+  function handleTouchStart(event: React.TouchEvent<HTMLElement>) {
+    touchStart.current = event.touches[0]?.clientX ?? null;
+  }
 
-  const contentPosition = isArabic
-    ? { right: 0, left: "auto" }
-    : { left: 0, right: "auto" };
+  function handleTouchEnd(event: React.TouchEvent<HTMLElement>) {
+    if (touchStart.current === null) return;
+
+    const end = event.changedTouches[0]?.clientX ?? touchStart.current;
+    const distance = end - touchStart.current;
+
+    if (Math.abs(distance) > 45) {
+      if (distance > 0) {
+        changeSlide(isArabic ? -1 : 1);
+      } else {
+        changeSlide(isArabic ? 1 : -1);
+      }
+    }
+
+    touchStart.current = null;
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      changeSlide(isArabic ? -1 : 1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      changeSlide(isArabic ? 1 : -1);
+    }
+  }
 
   return (
     <section
       dir={isArabic ? "rtl" : "ltr"}
       aria-label={isArabic ? "بانر لوحة التحكم" : "Dashboard banner"}
-      className={`durant-hero group relative isolate min-h-[205px] w-full overflow-hidden rounded-[25px] border border-white/10 bg-gradient-to-br ${slide.accent} text-white shadow-[0_18px_55px_rgba(23,33,61,.20)] sm:min-h-[225px] lg:min-h-[245px]`}
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className={`durant-visionary group relative isolate w-full overflow-hidden rounded-[26px] border border-white/10 bg-gradient-to-br ${slide.accent} text-white shadow-[0_20px_60px_rgba(23,33,61,.24)]`}
     >
-      {/* الخلفية المتحركة */}
+      {/* BACKGROUND */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div
-          className="hero-glow absolute -top-28 h-72 w-72 rounded-full blur-3xl"
-          style={{
-            ...visualPosition,
-            background: slide.glow,
-          }}
+          className="vision-glow absolute -right-24 -top-28 h-80 w-80 rounded-full blur-3xl"
+          style={{ background: slide.glow }}
         />
 
-        <div className="hero-glow-two absolute -bottom-40 left-[20%] h-80 w-80 rounded-full bg-blue-400/10 blur-3xl" />
+        <div className="vision-glow-two absolute -bottom-40 -left-20 h-80 w-80 rounded-full bg-blue-400/10 blur-3xl" />
 
         <div
-          className="absolute inset-0 opacity-[0.09]"
+          className="absolute inset-0 opacity-[0.10]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px)",
-            backgroundSize: "35px 35px",
-            maskImage: "linear-gradient(to left, black, transparent 85%)",
+              "linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px)",
+            backgroundSize: "36px 36px",
           }}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071225]/50 via-transparent to-white/[0.04]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071225]/55 via-transparent to-white/[0.05]" />
 
         {particles.map((particle, index) => (
           <span
             key={index}
-            className="hero-particle absolute rounded-full bg-sky-100"
+            className="vision-particle absolute rounded-full bg-sky-100"
             style={{
               top: particle.top,
               left: particle.left,
@@ -165,95 +191,106 @@ export default function DashboardHero({
         ))}
       </div>
 
-      {/* الجانب البصري: يسار العربي ويمين الإنجليزي */}
-      <div
-        className="pointer-events-none absolute inset-y-0 flex w-[38%] items-center justify-center"
-        style={visualPosition}
-      >
-        <div className="hero-ring absolute h-28 w-28 rounded-full border border-white/20 sm:h-40 sm:w-40 lg:h-48 lg:w-48" />
+      {/* MAIN LAYOUT
+          RTL: content right, visual left
+          LTR: content left, visual right */}
+      <div className="relative z-10 flex min-h-[225px] flex-row items-center sm:min-h-[245px] lg:min-h-[270px]">
 
-        <div className="hero-ring-two absolute h-36 w-36 rounded-full border border-white/10 sm:h-52 sm:w-52 lg:h-60 lg:w-60" />
+        {/* TEXT AREA */}
+        <div className="relative z-20 flex w-[62%] flex-col items-center justify-center px-2 py-8 text-center sm:px-5 lg:px-8">
+          <div
+            key={`label-${slide.id}`}
+            className="vision-enter mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.09] px-3 py-1.5 backdrop-blur-md"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute h-full w-full animate-ping rounded-full bg-sky-300 opacity-60" />
+              <span className="relative h-2 w-2 rounded-full bg-sky-300" />
+            </span>
 
-        <div
-          className="absolute h-24 w-24 rounded-full blur-2xl sm:h-36 sm:w-36"
-          style={{ background: slide.glow }}
-        />
+            <span className="text-[8px] font-bold tracking-[1.5px] text-blue-100 sm:text-[10px] sm:tracking-[2px]">
+              {slide.label}
+            </span>
+          </div>
 
-        <div
-          key={slide.id}
-          className="hero-visual-enter relative z-10 flex h-full w-full items-center justify-center"
-        >
-          <span className="hero-floating-icon select-none text-[57px] drop-shadow-[0_14px_18px_rgba(0,0,0,.4)] sm:text-[82px] lg:text-[105px]">
-            {slide.visual}
-          </span>
+          <h2
+            key={`title-${slide.id}-${isArabic}`}
+            className="vision-enter max-w-[470px] text-[16px] font-black leading-[1.65] text-white drop-shadow-md sm:text-[23px] lg:text-[29px]"
+          >
+            {isArabic ? slide.arTitle : slide.enTitle}
+          </h2>
+
+          <p
+            key={`subtitle-${slide.id}-${isArabic}`}
+            className="vision-enter mt-2 max-w-[420px] text-[9px] font-medium leading-5 text-blue-100/80 sm:text-xs"
+          >
+            {isArabic ? slide.arSubtitle : slide.enSubtitle}
+          </p>
+
+          <Link
+            href={`/grades/${gradeSlug}`}
+            className="vision-cta mt-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white px-4 py-2.5 text-[10px] font-black text-[#17213d] shadow-[0_8px_25px_rgba(0,0,0,.22)] transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-sky-50 hover:shadow-[0_12px_30px_rgba(96,165,250,.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-6 sm:text-xs"
+          >
+            {isArabic ? slide.arButton : slide.enButton}
+            <span className="text-sm transition-transform duration-300 group-hover:translate-x-1">
+              {isArabic ? "←" : "→"}
+            </span>
+          </Link>
+
+          <span className="sr-only">{gradeName}</span>
         </div>
 
-        <span className="absolute left-[15%] top-[20%] text-xl text-white/60">
-          ✧
-        </span>
-        <span className="absolute bottom-[17%] right-[14%] text-2xl text-blue-100/80">
-          ✦
-        </span>
-        <span className="absolute right-[18%] top-[18%] text-xs text-white/50">
-          ✦
-        </span>
-      </div>
+        {/* 3D VISUAL AREA */}
+        <div className="relative flex w-[38%] items-center justify-center self-stretch overflow-visible">
 
-      {/* فاصل بين الجانبين */}
-      <div
-        className="pointer-events-none absolute inset-y-0 w-[12%]"
-        style={{
-          ...visualPosition,
-          background: isArabic
-            ? "linear-gradient(to left, transparent, rgba(23,33,61,.35))"
-            : "linear-gradient(to right, transparent, rgba(23,33,61,.35))",
-        }}
-      />
+          {/* Outer orbit */}
+          <div className="vision-orbit absolute h-[118px] w-[118px] rounded-full border border-white/20 sm:h-[165px] sm:w-[165px] lg:h-[205px] lg:w-[205px]">
+            <span className="absolute -top-1 left-1/2 h-2 w-2 rounded-full bg-sky-200 shadow-[0_0_15px_#7dd3fc]" />
+          </div>
 
-      {/* المحتوى: يمين العربي ويسار الإنجليزي */}
-      <div
-        className="absolute inset-y-0 z-20 flex w-[62%] flex-col items-center justify-center px-2 py-6 text-center sm:px-5"
-        style={contentPosition}
-      >
-        <div className="hero-text-enter mb-2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.09] px-3 py-1.5 backdrop-blur-sm">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-300 opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-300" />
+          {/* Inner orbit */}
+          <div className="vision-orbit-reverse absolute h-[95px] w-[95px] rounded-full border border-dashed border-white/15 sm:h-[135px] sm:w-[135px] lg:h-[170px] lg:w-[170px]" />
+
+          {/* Ambient light */}
+          <div
+            className="absolute h-24 w-24 rounded-full blur-2xl transition-all duration-700 sm:h-36 sm:w-36"
+            style={{ background: slide.glow }}
+          />
+
+          {/* Glass 3D core - clicking it advances the slide */}
+          <button
+            type="button"
+            onClick={() => changeSlide(1)}
+            aria-label={isArabic ? "اعرض الشريحة التالية" : "Show next slide"}
+            className="vision-core relative z-10 flex h-[92px] w-[92px] items-center justify-center rounded-[27px] border border-white/25 bg-gradient-to-br from-white/25 via-white/[0.09] to-white/[0.03] shadow-[inset_0_1px_1px_rgba(255,255,255,.35),0_20px_50px_rgba(0,0,0,.28)] backdrop-blur-xl transition-all duration-500 hover:scale-110 hover:border-white/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[130px] sm:w-[130px] sm:rounded-[35px] lg:h-[155px] lg:w-[155px] lg:rounded-[42px]"
+          >
+            <span
+              key={slide.id}
+              className="vision-symbol select-none text-[52px] drop-shadow-[0_12px_16px_rgba(0,0,0,.35)] sm:text-[76px] lg:text-[92px]"
+            >
+              {slide.visual}
+            </span>
+
+            <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-[#263f68] text-xs text-white shadow-lg">
+              ✦
+            </span>
+          </button>
+
+          {/* Floating mini chips */}
+          <span className="vision-chip absolute left-[3%] top-[16%] rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[7px] font-black tracking-wider text-blue-100 backdrop-blur-md sm:text-[9px]">
+            LEARN
           </span>
 
-          <span className="text-[8px] font-bold tracking-[1.5px] text-blue-100 sm:text-[10px] sm:tracking-[2px]">
-            {slide.label}
+          <span className="vision-chip vision-chip-delay absolute bottom-[17%] right-[1%] rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[7px] font-black tracking-wider text-blue-100 backdrop-blur-md sm:text-[9px]">
+            ACHIEVE
+          </span>
+
+          <span className="absolute bottom-[13%] left-[12%] text-lg text-white/60">
+            ✧
           </span>
         </div>
-
-        <h2
-          key={`title-${slide.id}-${isArabic}`}
-          className="hero-text-enter max-w-[440px] text-[16px] font-black leading-[1.6] text-white drop-shadow-sm sm:text-[22px] lg:text-[28px]"
-        >
-          {isArabic ? slide.arTitle : slide.enTitle}
-        </h2>
-
-        <p
-          key={`subtitle-${slide.id}-${isArabic}`}
-          className="hero-text-enter mt-1 max-w-[400px] text-[9px] font-medium leading-5 text-blue-100/80 sm:text-xs"
-        >
-          {isArabic ? slide.arSubtitle : slide.enSubtitle}
-        </p>
-
-        <Link
-          href={`/grades/${gradeSlug}`}
-          className="hero-cta mt-3 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white px-4 py-2.5 text-[10px] font-black text-[#17213d] shadow-[0_8px_25px_rgba(0,0,0,.2)] transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-sky-50 hover:shadow-[0_12px_30px_rgba(96,165,250,.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-6 sm:text-xs"
-        >
-          {isArabic ? slide.arButton : slide.enButton}
-          <span className="text-sm transition-transform duration-300 group-hover:translate-x-1">
-            {isArabic ? "←" : "→"}
-          </span>
-        </Link>
-
-        <span className="sr-only">{gradeName}</span>
       </div>
 
-      {/* مؤشرات الشرائح */}
+      {/* NAVIGATION DOTS */}
       <div className="absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2">
         {slides.map((item, index) => (
           <button
@@ -266,20 +303,20 @@ export default function DashboardHero({
             aria-current={activeIndex === index ? "true" : undefined}
             className={`h-1.5 rounded-full transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
               activeIndex === index
-                ? "w-8 bg-white shadow-[0_0_12px_rgba(255,255,255,.7)]"
+                ? "w-8 bg-white shadow-[0_0_12px_rgba(255,255,255,.8)]"
                 : "w-1.5 bg-white/40 hover:w-4 hover:bg-white/80"
             }`}
           />
         ))}
       </div>
 
-      {/* أزرار التحكم */}
+      {/* PREVIOUS / NEXT */}
       <div className="absolute bottom-2 left-2 z-30 flex gap-1.5">
         <button
           type="button"
           onClick={() => changeSlide(-1)}
           aria-label={isArabic ? "الشريحة السابقة" : "Previous slide"}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/[0.10] text-sm text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 text-sm text-white backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
         >
           {isArabic ? "→" : "←"}
         </button>
@@ -288,88 +325,99 @@ export default function DashboardHero({
           type="button"
           onClick={() => changeSlide(1)}
           aria-label={isArabic ? "الشريحة التالية" : "Next slide"}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/[0.10] text-sm text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 text-sm text-white backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
         >
           {isArabic ? "←" : "→"}
         </button>
       </div>
 
-      {/* شريط التقدم */}
+      {/* FIVE SECOND PROGRESS */}
       <div className="absolute bottom-0 left-0 right-0 z-30 h-[3px] overflow-hidden bg-white/10">
         <div
           key={`progress-${slide.id}`}
-          className="hero-progress h-full rounded-full bg-sky-200 shadow-[0_0_10px_rgba(125,211,252,.8)]"
+          className="vision-progress h-full rounded-full bg-sky-200 shadow-[0_0_12px_rgba(125,211,252,.9)]"
         />
       </div>
 
       <style jsx>{`
-        .hero-text-enter,
-        .hero-visual-enter {
-          animation: heroEnter 650ms cubic-bezier(.2,.75,.25,1) both;
+        .vision-enter {
+          animation: visionEnter .7s cubic-bezier(.2,.75,.25,1) both;
         }
 
-        .hero-floating-icon {
-          animation: heroFloat 4s ease-in-out infinite;
-          transform-origin: center;
+        .vision-symbol {
+          animation: visionFloat 4s ease-in-out infinite;
         }
 
-        .hero-ring {
-          animation: heroRotate 18s linear infinite;
+        .vision-core {
+          transform-style: preserve-3d;
+          animation: visionCore 6s ease-in-out infinite;
         }
 
-        .hero-ring-two {
-          animation: heroRotate 25s linear infinite reverse;
+        .vision-orbit {
+          animation: visionRotate 17s linear infinite;
         }
 
-        .hero-glow {
-          animation: heroGlow 7s ease-in-out infinite alternate;
+        .vision-orbit-reverse {
+          animation: visionRotate 24s linear infinite reverse;
         }
 
-        .hero-glow-two {
-          animation: heroGlow 9s ease-in-out infinite alternate-reverse;
+        .vision-glow {
+          animation: visionGlow 7s ease-in-out infinite alternate;
         }
 
-        .hero-particle {
-          opacity: .35;
-          animation: heroParticle 4s ease-in-out infinite;
+        .vision-glow-two {
+          animation: visionGlow 9s ease-in-out infinite alternate-reverse;
         }
 
-        .hero-progress {
+        .vision-particle {
+          opacity: .3;
+          animation: visionParticle 4s ease-in-out infinite;
+        }
+
+        .vision-chip {
+          animation: visionChip 4s ease-in-out infinite;
+        }
+
+        .vision-chip-delay {
+          animation-delay: 1.5s;
+        }
+
+        .vision-progress {
           width: 0%;
-          animation: heroProgress 5s linear forwards;
+          animation: visionProgress 5s linear forwards;
         }
 
-        .hero-cta {
+        .vision-cta {
           position: relative;
           overflow: hidden;
         }
 
-        .hero-cta::before {
+        .vision-cta::after {
           content: "";
           position: absolute;
           top: -50%;
-          left: -80%;
+          left: -90%;
           width: 45%;
           height: 200%;
           transform: rotate(25deg);
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(255,255,255,.8),
+            rgba(255,255,255,.85),
             transparent
           );
-          transition: left 650ms ease;
+          transition: left .7s ease;
         }
 
-        .hero-cta:hover::before {
+        .vision-cta:hover::after {
           left: 140%;
         }
 
-        @keyframes heroEnter {
+        @keyframes visionEnter {
           from {
             opacity: 0;
-            transform: translateY(14px) scale(.97);
-            filter: blur(4px);
+            transform: translateY(16px) scale(.97);
+            filter: blur(5px);
           }
           to {
             opacity: 1;
@@ -378,66 +426,85 @@ export default function DashboardHero({
           }
         }
 
-        @keyframes heroFloat {
+        @keyframes visionFloat {
           0%, 100% {
-            transform: translateY(0) rotate(-4deg);
+            transform: translateY(0) rotate(-5deg);
           }
           50% {
-            transform: translateY(-11px) rotate(4deg);
+            transform: translateY(-12px) rotate(5deg);
           }
         }
 
-        @keyframes heroRotate {
-          to {
-            transform: rotate(360deg);
+        @keyframes visionCore {
+          0%, 100% {
+            box-shadow:
+              inset 0 1px 1px rgba(255,255,255,.35),
+              0 20px 50px rgba(0,0,0,.28);
+          }
+          50% {
+            box-shadow:
+              inset 0 1px 1px rgba(255,255,255,.5),
+              0 22px 55px rgba(56,189,248,.18);
           }
         }
 
-        @keyframes heroGlow {
+        @keyframes visionRotate {
+          to { transform: rotate(360deg); }
+        }
+
+        @keyframes visionGlow {
           from {
-            transform: translate3d(-8px, 4px, 0) scale(.92);
+            transform: translate3d(-8px,4px,0) scale(.92);
             opacity: .6;
           }
           to {
-            transform: translate3d(12px, -8px, 0) scale(1.12);
+            transform: translate3d(12px,-8px,0) scale(1.12);
             opacity: 1;
           }
         }
 
-        @keyframes heroParticle {
+        @keyframes visionParticle {
           0%, 100% {
             transform: translateY(0);
             opacity: .2;
           }
           50% {
-            transform: translateY(-12px);
+            transform: translateY(-13px);
             opacity: .8;
           }
         }
 
-        @keyframes heroProgress {
-          from {
-            width: 0%;
-          }
-          to {
-            width: 100%;
+        @keyframes visionChip {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-7px); }
+        }
+
+        @keyframes visionProgress {
+          from { width: 0%; }
+          to { width: 100%; }
+        }
+
+        @media (max-width: 420px) {
+          .durant-visionary {
+            border-radius: 20px;
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .hero-text-enter,
-          .hero-visual-enter,
-          .hero-floating-icon,
-          .hero-ring,
-          .hero-ring-two,
-          .hero-glow,
-          .hero-glow-two,
-          .hero-particle,
-          .hero-progress {
+          .vision-enter,
+          .vision-symbol,
+          .vision-core,
+          .vision-orbit,
+          .vision-orbit-reverse,
+          .vision-glow,
+          .vision-glow-two,
+          .vision-particle,
+          .vision-chip,
+          .vision-progress {
             animation: none !important;
           }
 
-          .hero-progress {
+          .vision-progress {
             width: 100%;
           }
         }
