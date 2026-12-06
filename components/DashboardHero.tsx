@@ -22,7 +22,7 @@ const slides = [
     visual: "🎓",
     label: "YOUR FUTURE",
     accent: "from-[#101b35] via-[#203d68] to-[#17213d]",
-    glow: "rgba(96,165,250,.30)",
+    glow: "rgba(96,165,250,.32)",
   },
   {
     id: 2,
@@ -35,7 +35,7 @@ const slides = [
     visual: "📚",
     label: "KEEP GROWING",
     accent: "from-[#101d32] via-[#245477] to-[#17213d]",
-    glow: "rgba(56,189,248,.30)",
+    glow: "rgba(56,189,248,.32)",
   },
   {
     id: 3,
@@ -48,7 +48,7 @@ const slides = [
     visual: "🌍",
     label: "EXPLORE MORE",
     accent: "from-[#151d3a] via-[#344b76] to-[#17213d]",
-    glow: "rgba(129,140,248,.30)",
+    glow: "rgba(129,140,248,.32)",
   },
   {
     id: 4,
@@ -61,7 +61,7 @@ const slides = [
     visual: "🏆",
     label: "DREAM BIG",
     accent: "from-[#111d38] via-[#315078] to-[#17213d]",
-    glow: "rgba(34,211,238,.30)",
+    glow: "rgba(34,211,238,.32)",
   },
   {
     id: 5,
@@ -74,17 +74,19 @@ const slides = [
     visual: "✨",
     label: "DURANT EXPERIENCE",
     accent: "from-[#101a35] via-[#284a70] to-[#17213d]",
-    glow: "rgba(147,197,253,.30)",
+    glow: "rgba(147,197,253,.32)",
   },
 ];
 
 const particles = [
-  { top: "15%", left: "12%", delay: "0s", size: 5 },
-  { top: "72%", left: "18%", delay: "1s", size: 4 },
-  { top: "25%", left: "76%", delay: "1.8s", size: 5 },
-  { top: "78%", left: "83%", delay: ".5s", size: 4 },
-  { top: "48%", left: "55%", delay: "2.4s", size: 3 },
-  { top: "12%", left: "48%", delay: "1.3s", size: 3 },
+  { top: "12%", left: "12%", delay: "0s", size: 4 },
+  { top: "75%", left: "18%", delay: "1s", size: 5 },
+  { top: "22%", left: "78%", delay: "1.8s", size: 4 },
+  { top: "80%", left: "85%", delay: ".5s", size: 3 },
+  { top: "48%", left: "52%", delay: "2.4s", size: 4 },
+  { top: "15%", left: "48%", delay: "1.3s", size: 3 },
+  { top: "60%", left: "92%", delay: "2s", size: 4 },
+  { top: "35%", left: "8%", delay: ".8s", size: 3 },
 ];
 
 export default function DashboardHero({
@@ -110,20 +112,31 @@ export default function DashboardHero({
     );
   }
 
+  const visualPosition = isArabic
+    ? { left: 0, right: "auto" }
+    : { right: 0, left: "auto" };
+
+  const contentPosition = isArabic
+    ? { right: 0, left: "auto" }
+    : { left: 0, right: "auto" };
+
   return (
     <section
       dir={isArabic ? "rtl" : "ltr"}
       aria-label={isArabic ? "بانر لوحة التحكم" : "Dashboard banner"}
-      className={`group relative isolate min-h-[190px] w-full overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br ${slide.accent} text-white shadow-[0_18px_55px_rgba(23,33,61,.20)] sm:min-h-[215px] lg:min-h-[235px]`}
+      className={`durant-hero group relative isolate min-h-[205px] w-full overflow-hidden rounded-[25px] border border-white/10 bg-gradient-to-br ${slide.accent} text-white shadow-[0_18px_55px_rgba(23,33,61,.20)] sm:min-h-[225px] lg:min-h-[245px]`}
     >
-      {/* الخلفية */}
+      {/* الخلفية المتحركة */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div
-          className="durant-hero-glow absolute -right-20 -top-28 h-72 w-72 rounded-full blur-3xl"
-          style={{ background: slide.glow }}
+          className="hero-glow absolute -top-28 h-72 w-72 rounded-full blur-3xl"
+          style={{
+            ...visualPosition,
+            background: slide.glow,
+          }}
         />
 
-        <div className="durant-hero-glow-2 absolute -bottom-40 left-[20%] h-80 w-80 rounded-full bg-blue-400/10 blur-3xl" />
+        <div className="hero-glow-two absolute -bottom-40 left-[20%] h-80 w-80 rounded-full bg-blue-400/10 blur-3xl" />
 
         <div
           className="absolute inset-0 opacity-[0.09]"
@@ -140,7 +153,7 @@ export default function DashboardHero({
         {particles.map((particle, index) => (
           <span
             key={index}
-            className="durant-hero-particle absolute rounded-full bg-sky-100"
+            className="hero-particle absolute rounded-full bg-sky-100"
             style={{
               top: particle.top,
               left: particle.left,
@@ -152,70 +165,87 @@ export default function DashboardHero({
         ))}
       </div>
 
-      {/* الحلقات والعنصر البصري */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 flex w-[42%] items-center justify-center sm:w-[40%]">
-        <div className="durant-hero-ring absolute h-28 w-28 rounded-full border border-white/20 sm:h-40 sm:w-40" />
+      {/* الجانب البصري: يسار العربي ويمين الإنجليزي */}
+      <div
+        className="pointer-events-none absolute inset-y-0 flex w-[38%] items-center justify-center"
+        style={visualPosition}
+      >
+        <div className="hero-ring absolute h-28 w-28 rounded-full border border-white/20 sm:h-40 sm:w-40 lg:h-48 lg:w-48" />
 
-        <div className="durant-hero-ring-2 absolute h-36 w-36 rounded-full border border-white/10 sm:h-52 sm:w-52" />
+        <div className="hero-ring-two absolute h-36 w-36 rounded-full border border-white/10 sm:h-52 sm:w-52 lg:h-60 lg:w-60" />
 
         <div
-          className="absolute h-28 w-28 rounded-full blur-2xl transition-colors duration-700 sm:h-40 sm:w-40"
+          className="absolute h-24 w-24 rounded-full blur-2xl sm:h-36 sm:w-36"
           style={{ background: slide.glow }}
         />
 
         <div
           key={slide.id}
-          className="durant-hero-enter relative z-10 flex h-full w-full items-center justify-center"
+          className="hero-visual-enter relative z-10 flex h-full w-full items-center justify-center"
         >
-          <span className="durant-hero-icon select-none text-[65px] drop-shadow-[0_14px_18px_rgba(0,0,0,.35)] sm:text-[88px] lg:text-[108px]">
+          <span className="hero-floating-icon select-none text-[57px] drop-shadow-[0_14px_18px_rgba(0,0,0,.4)] sm:text-[82px] lg:text-[105px]">
             {slide.visual}
           </span>
         </div>
 
-        <span className="absolute left-[12%] top-[20%] text-xl text-white/60">
+        <span className="absolute left-[15%] top-[20%] text-xl text-white/60">
           ✧
         </span>
-        <span className="absolute bottom-[17%] right-[12%] text-2xl text-blue-100/80">
+        <span className="absolute bottom-[17%] right-[14%] text-2xl text-blue-100/80">
+          ✦
+        </span>
+        <span className="absolute right-[18%] top-[18%] text-xs text-white/50">
           ✦
         </span>
       </div>
 
-      {/* الفاصل */}
-      <div className="pointer-events-none absolute inset-y-0 right-[32%] w-[20%] bg-gradient-to-l from-transparent to-[#17213d]/30" />
+      {/* فاصل بين الجانبين */}
+      <div
+        className="pointer-events-none absolute inset-y-0 w-[12%]"
+        style={{
+          ...visualPosition,
+          background: isArabic
+            ? "linear-gradient(to left, transparent, rgba(23,33,61,.35))"
+            : "linear-gradient(to right, transparent, rgba(23,33,61,.35))",
+        }}
+      />
 
-      {/* المحتوى */}
-      <div className="relative z-20 flex min-h-[190px] w-[70%] flex-col items-center justify-center px-3 py-6 text-center sm:min-h-[215px] sm:w-[66%] sm:px-6 lg:min-h-[235px]">
-        <div className="durant-hero-enter mb-2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.09] px-3 py-1.5 backdrop-blur-sm">
+      {/* المحتوى: يمين العربي ويسار الإنجليزي */}
+      <div
+        className="absolute inset-y-0 z-20 flex w-[62%] flex-col items-center justify-center px-2 py-6 text-center sm:px-5"
+        style={contentPosition}
+      >
+        <div className="hero-text-enter mb-2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.09] px-3 py-1.5 backdrop-blur-sm">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-300 opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-300" />
           </span>
 
-          <span className="text-[9px] font-bold tracking-[2px] text-blue-100 sm:text-[10px]">
+          <span className="text-[8px] font-bold tracking-[1.5px] text-blue-100 sm:text-[10px] sm:tracking-[2px]">
             {slide.label}
           </span>
         </div>
 
         <h2
           key={`title-${slide.id}-${isArabic}`}
-          className="durant-hero-enter max-w-[440px] text-[17px] font-black leading-[1.6] text-white drop-shadow-sm sm:text-[23px] lg:text-[28px]"
+          className="hero-text-enter max-w-[440px] text-[16px] font-black leading-[1.6] text-white drop-shadow-sm sm:text-[22px] lg:text-[28px]"
         >
           {isArabic ? slide.arTitle : slide.enTitle}
         </h2>
 
         <p
           key={`subtitle-${slide.id}-${isArabic}`}
-          className="durant-hero-enter mt-1 text-[10px] font-medium text-blue-100/80 sm:text-xs"
+          className="hero-text-enter mt-1 max-w-[400px] text-[9px] font-medium leading-5 text-blue-100/80 sm:text-xs"
         >
           {isArabic ? slide.arSubtitle : slide.enSubtitle}
         </p>
 
         <Link
           href={`/grades/${gradeSlug}`}
-          className="durant-hero-button mt-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white px-5 py-2.5 text-[10px] font-black text-[#17213d] shadow-[0_8px_25px_rgba(0,0,0,.2)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.04] hover:bg-sky-50 hover:shadow-[0_12px_30px_rgba(96,165,250,.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-6 sm:text-xs"
+          className="hero-cta mt-3 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white px-4 py-2.5 text-[10px] font-black text-[#17213d] shadow-[0_8px_25px_rgba(0,0,0,.2)] transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-sky-50 hover:shadow-[0_12px_30px_rgba(96,165,250,.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-6 sm:text-xs"
         >
           {isArabic ? slide.arButton : slide.enButton}
-          <span aria-hidden="true" className="text-sm transition-transform duration-300 group-hover:translate-x-1">
+          <span className="text-sm transition-transform duration-300 group-hover:translate-x-1">
             {isArabic ? "←" : "→"}
           </span>
         </Link>
@@ -223,7 +253,7 @@ export default function DashboardHero({
         <span className="sr-only">{gradeName}</span>
       </div>
 
-      {/* مؤشر الشرائح */}
+      {/* مؤشرات الشرائح */}
       <div className="absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2">
         {slides.map((item, index) => (
           <button
@@ -243,7 +273,7 @@ export default function DashboardHero({
         ))}
       </div>
 
-      {/* أزرار السابق والتالي */}
+      {/* أزرار التحكم */}
       <div className="absolute bottom-2 left-2 z-30 flex gap-1.5">
         <button
           type="button"
@@ -264,53 +294,81 @@ export default function DashboardHero({
         </button>
       </div>
 
-      {/* شريط التقدم: خمس ثوانٍ لكل شريحة */}
+      {/* شريط التقدم */}
       <div className="absolute bottom-0 left-0 right-0 z-30 h-[3px] overflow-hidden bg-white/10">
         <div
           key={`progress-${slide.id}`}
-          className="durant-hero-progress h-full rounded-full bg-sky-200 shadow-[0_0_10px_rgba(125,211,252,.8)]"
+          className="hero-progress h-full rounded-full bg-sky-200 shadow-[0_0_10px_rgba(125,211,252,.8)]"
         />
       </div>
 
       <style jsx>{`
-        .durant-hero-enter {
-          animation: durantHeroEnter 650ms cubic-bezier(.2,.75,.25,1) both;
+        .hero-text-enter,
+        .hero-visual-enter {
+          animation: heroEnter 650ms cubic-bezier(.2,.75,.25,1) both;
         }
 
-        .durant-hero-icon {
-          animation: durantHeroFloat 4s ease-in-out infinite;
+        .hero-floating-icon {
+          animation: heroFloat 4s ease-in-out infinite;
+          transform-origin: center;
         }
 
-        .durant-hero-ring {
-          animation: durantHeroRotate 18s linear infinite;
+        .hero-ring {
+          animation: heroRotate 18s linear infinite;
         }
 
-        .durant-hero-ring-2 {
-          animation: durantHeroRotate 25s linear infinite reverse;
+        .hero-ring-two {
+          animation: heroRotate 25s linear infinite reverse;
         }
 
-        .durant-hero-glow {
-          animation: durantHeroGlow 7s ease-in-out infinite alternate;
+        .hero-glow {
+          animation: heroGlow 7s ease-in-out infinite alternate;
         }
 
-        .durant-hero-glow-2 {
-          animation: durantHeroGlow 9s ease-in-out infinite alternate-reverse;
+        .hero-glow-two {
+          animation: heroGlow 9s ease-in-out infinite alternate-reverse;
         }
 
-        .durant-hero-particle {
+        .hero-particle {
           opacity: .35;
-          animation: durantHeroParticle 4s ease-in-out infinite;
+          animation: heroParticle 4s ease-in-out infinite;
         }
 
-        .durant-hero-progress {
+        .hero-progress {
           width: 0%;
-          animation: durantHeroProgress 5s linear forwards;
+          animation: heroProgress 5s linear forwards;
         }
 
-        @keyframes durantHeroEnter {
+        .hero-cta {
+          position: relative;
+          overflow: hidden;
+        }
+
+        .hero-cta::before {
+          content: "";
+          position: absolute;
+          top: -50%;
+          left: -80%;
+          width: 45%;
+          height: 200%;
+          transform: rotate(25deg);
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.8),
+            transparent
+          );
+          transition: left 650ms ease;
+        }
+
+        .hero-cta:hover::before {
+          left: 140%;
+        }
+
+        @keyframes heroEnter {
           from {
             opacity: 0;
-            transform: translateY(14px) scale(.98);
+            transform: translateY(14px) scale(.97);
             filter: blur(4px);
           }
           to {
@@ -320,43 +378,66 @@ export default function DashboardHero({
           }
         }
 
-        @keyframes durantHeroFloat {
-          0%, 100% { transform: translateY(0) rotate(-3deg); }
-          50% { transform: translateY(-10px) rotate(3deg); }
+        @keyframes heroFloat {
+          0%, 100% {
+            transform: translateY(0) rotate(-4deg);
+          }
+          50% {
+            transform: translateY(-11px) rotate(4deg);
+          }
         }
 
-        @keyframes durantHeroRotate {
-          to { transform: rotate(360deg); }
+        @keyframes heroRotate {
+          to {
+            transform: rotate(360deg);
+          }
         }
 
-        @keyframes durantHeroGlow {
-          from { transform: translate3d(-8px, 4px, 0) scale(.92); opacity: .65; }
-          to { transform: translate3d(12px, -8px, 0) scale(1.12); opacity: 1; }
+        @keyframes heroGlow {
+          from {
+            transform: translate3d(-8px, 4px, 0) scale(.92);
+            opacity: .6;
+          }
+          to {
+            transform: translate3d(12px, -8px, 0) scale(1.12);
+            opacity: 1;
+          }
         }
 
-        @keyframes durantHeroParticle {
-          0%, 100% { transform: translateY(0); opacity: .2; }
-          50% { transform: translateY(-12px); opacity: .75; }
+        @keyframes heroParticle {
+          0%, 100% {
+            transform: translateY(0);
+            opacity: .2;
+          }
+          50% {
+            transform: translateY(-12px);
+            opacity: .8;
+          }
         }
 
-        @keyframes durantHeroProgress {
-          from { width: 0%; }
-          to { width: 100%; }
+        @keyframes heroProgress {
+          from {
+            width: 0%;
+          }
+          to {
+            width: 100%;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .durant-hero-enter,
-          .durant-hero-icon,
-          .durant-hero-ring,
-          .durant-hero-ring-2,
-          .durant-hero-glow,
-          .durant-hero-glow-2,
-          .durant-hero-particle,
-          .durant-hero-progress {
+          .hero-text-enter,
+          .hero-visual-enter,
+          .hero-floating-icon,
+          .hero-ring,
+          .hero-ring-two,
+          .hero-glow,
+          .hero-glow-two,
+          .hero-particle,
+          .hero-progress {
             animation: none !important;
           }
 
-          .durant-hero-progress {
+          .hero-progress {
             width: 100%;
           }
         }
