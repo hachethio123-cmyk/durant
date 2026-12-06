@@ -9,8 +9,8 @@ import StudentSidebar from "@/components/StudentSidebar";
 import DashboardHero from "@/components/DashboardHero";
 import XPPodium from "@/components/XPPodium";
 import DurantChallengePortal from "@/components/DurantChallengePortal";
-import { useLanguage } from "@/components/ThemeProvider";
-
+import { useLanguage } from "@/components/ThemeProvider";
+import DurantWorldExperience from "@/components/DurantWorldExperience";
 const gradeNames: Record<string, { ar: string; en: string }> = {
   "first-prep": { ar: "الصف الأول الإعدادي", en: "First Preparatory Grade" },
   "second-prep": { ar: "الصف الثاني الإعدادي", en: "Second Preparatory Grade" },
@@ -863,7 +863,9 @@ export default function Dashboard() {
                 </div>
               </section>
 
-              {/* DASHBOARD INTRO */}
+              <DurantWorldExperience isArabic={isArabic} />
+
+      {/* DASHBOARD INTRO */}
               <section className="mt-6 flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-black tracking-[0.22em] text-blue-600">
