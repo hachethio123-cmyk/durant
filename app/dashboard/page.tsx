@@ -9,7 +9,8 @@ import StudentSidebar from "@/components/StudentSidebar";
 import DashboardHero from "@/components/DashboardHero";
 import XPPodium from "@/components/XPPodium";
 import DurantChallengePortal from "@/components/DurantChallengePortal";
-import { useLanguage } from "@/components/ThemeProvider";
+import { useLanguage } from "@/components/ThemeProvider";
+
 import DurantWorldExperience from "@/components/DurantWorldExperience";
 const gradeNames: Record<string, { ar: string; en: string }> = {
   "first-prep": { ar: "الصف الأول الإعدادي", en: "First Preparatory Grade" },
@@ -864,6 +865,42 @@ export default function Dashboard() {
               </section>
 
               <DurantWorldExperience isArabic={isArabic} />
+
+{/* DURANT TIME MACHINE */}
+<section className="relative mt-6 overflow-hidden rounded-[28px] border border-[#263b67] bg-[#101a35] p-5 text-white shadow-[0_18px_50px_rgba(23,33,61,0.18)] sm:p-8">
+  <div className="pointer-events-none absolute -end-20 -top-24 h-64 w-64 rounded-full bg-blue-500/20 blur-[70px]" />
+  <div className="pointer-events-none absolute -bottom-24 -start-16 h-56 w-56 rounded-full bg-violet-500/20 blur-[70px]" />
+
+  <div className="relative z-10 flex flex-col items-center gap-5 text-center sm:flex-row sm:text-start">
+    <div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-300/10 text-5xl shadow-[0_0_45px_rgba(34,211,238,0.15)]">
+      ⏳
+      <span className="absolute inset-2 animate-[spin_12s_linear_infinite] rounded-full border border-dashed border-cyan-200/40" />
+    </div>
+
+    <div className="min-w-0 flex-1">
+      <p className="text-[10px] font-black tracking-[0.3em] text-cyan-300">
+        DURANT · TIME MACHINE
+      </p>
+      <h2 className="mt-2 text-2xl font-black sm:text-3xl">
+        {t("هل أنت مستعد للسفر عبر الزمن؟", "Ready to Travel Through Time?")}
+      </h2>
+      <p className="mt-2 text-xs leading-7 text-blue-100/70 sm:text-sm">
+        {t(
+          "اكتشف الحضارات والأحداث التاريخية، وانطلق في رحلة مختلفة لاستكشاف الماضي.",
+          "Discover civilizations and historical events in a new journey through the past."
+        )}
+      </p>
+
+      <Link
+        href="/time-machine"
+        className="mt-5 inline-flex items-center gap-3 rounded-xl border border-cyan-200/30 bg-cyan-300 px-6 py-3 text-xs font-black text-[#101a35] shadow-lg shadow-cyan-950/20 transition duration-300 hover:-translate-y-1 hover:bg-white"
+      >
+        {t("ابدأ الرحلة عبر الزمن", "ENTER THE TIME MACHINE")}
+        <span className="text-lg">←</span>
+      </Link>
+    </div>
+  </div>
+</section>
 
       {/* DASHBOARD INTRO */}
               <section className="mt-6 flex flex-wrap items-end justify-between gap-3">
