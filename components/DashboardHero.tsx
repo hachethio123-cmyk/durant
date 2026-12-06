@@ -18,7 +18,8 @@ const slides = [
     arButton: "ابدأ الآن",
     enButton: "Start Now",
     visual: "🎓",
-    accent: "from-[#111b35] via-[#26395e] to-[#17213d]",
+    accent: "from-[#101b35] via-[#203d68] to-[#17213d]",
+    glow: "bg-blue-300/20",
   },
   {
     id: 2,
@@ -27,7 +28,8 @@ const slides = [
     arButton: "واصل التعلم",
     enButton: "Keep Learning",
     visual: "📚",
-    accent: "from-[#10243d] via-[#294d69] to-[#17213d]",
+    accent: "from-[#101d32] via-[#245477] to-[#17213d]",
+    glow: "bg-sky-300/20",
   },
   {
     id: 3,
@@ -36,7 +38,8 @@ const slides = [
     arButton: "اكتشف موادك",
     enButton: "Explore Subjects",
     visual: "🌍",
-    accent: "from-[#202443] via-[#554b4c] to-[#17213d]",
+    accent: "from-[#151d3a] via-[#344b76] to-[#17213d]",
+    glow: "bg-indigo-300/20",
   },
   {
     id: 4,
@@ -45,7 +48,8 @@ const slides = [
     arButton: "ابدأ الآن",
     enButton: "Get Started",
     visual: "🏆",
-    accent: "from-[#17213d] via-[#354969] to-[#78603d]",
+    accent: "from-[#111d38] via-[#315078] to-[#17213d]",
+    glow: "bg-cyan-300/20",
   },
   {
     id: 5,
@@ -54,7 +58,8 @@ const slides = [
     arButton: "انطلق نحو النجاح",
     enButton: "Start Your Journey",
     visual: "✨",
-    accent: "from-[#101a35] via-[#293d61] to-[#17213d]",
+    accent: "from-[#101a35] via-[#284a70] to-[#17213d]",
+    glow: "bg-blue-200/20",
   },
 ];
 
@@ -64,20 +69,28 @@ export default function DashboardHero({
   isArabic,
 }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    if (reduceMotion.matches || isPaused) return;
+
     const timer = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % slides.length);
     }, 5000);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [isPaused]);
 
   const slide = slides[activeIndex];
 
   function changeSlide(direction: number) {
     setActiveIndex(
-      (current) => (current + direction + slides.length) % slides.length
+      (current) =>
+        (current + direction + slides.length) % slides.length
     );
   }
 
@@ -85,79 +98,103 @@ export default function DashboardHero({
     <section
       dir={isArabic ? "rtl" : "ltr"}
       aria-label={isArabic ? "بانر لوحة التحكم" : "Dashboard banner"}
-      className={`group relative isolate h-[145px] w-full overflow-hidden rounded-[14px] bg-gradient-to-r ${slide.accent} text-white shadow-[0_8px_25px_rgba(23,33,61,0.13)] sm:h-[170px] lg:h-[185px]`}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setIsPaused(false);
+        }
+      }}
+      className={`group relative isolate min-h-[158px] w-full overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-br ${slide.accent} text-white shadow-[0_16px_45px_rgba(23,33,61,0.16)] sm:min-h-[180px] lg:min-h-[205px]`}
     >
-      {/* خلفية زخرفية */}
+      {/* الخلفية الهندسية */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-12 -top-20 h-52 w-52 rounded-full bg-blue-300/10 blur-3xl" />
-        <div className="absolute -right-8 -bottom-24 h-56 w-56 rounded-full bg-amber-300/15 blur-3xl" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#101a35]/35 to-transparent" />
+        <div
+          className={`absolute -right-12 -top-20 h-64 w-64 rounded-full ${slide.glow} blur-2xl transition-colors duration-700`}
+        />
+
+        <div className="absolute -bottom-32 left-[25%] h-64 w-64 rounded-full bg-blue-400/10 blur-2xl" />
+
+        <div
+          className="absolute inset-0 opacity-[0.09]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px)",
+            backgroundSize: "34px 34px",
+            maskImage:
+              "linear-gradient(to left, black, transparent 75%)",
+          }}
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071225]/45 via-transparent to-white/[0.04]" />
       </div>
 
-      {/* الجانب المصور */}
-      <div
-        key={slide.id}
-        className="absolute bottom-0 right-0 top-0 flex w-[43%] items-center justify-center"
-      >
-        <div className="absolute inset-0 bg-gradient-to-l from-transparent via-amber-100/5 to-transparent" />
+      {/* الجانب البصري */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 flex w-[42%] items-center justify-center sm:w-[40%]">
+        <div className="absolute h-28 w-28 rounded-full border border-white/10 sm:h-40 sm:w-40" />
 
-        <div className="relative flex h-full w-full items-center justify-center">
-          {/* إضاءة خلفية */}
-          <div className="absolute h-28 w-28 rounded-full bg-amber-200/20 blur-2xl sm:h-40 sm:w-40" />
+        <div className="absolute h-36 w-36 rounded-full border border-white/[0.07] sm:h-52 sm:w-52" />
 
-          {/* العنصر الرئيسي */}
-          <span className="relative z-10 select-none text-[76px] drop-shadow-[0_12px_12px_rgba(0,0,0,0.35)] transition-transform duration-700 group-hover:scale-105 sm:text-[100px] lg:text-[112px]">
+        <div className="absolute h-24 w-24 rounded-full bg-blue-300/10 blur-xl sm:h-36 sm:w-36" />
+
+        <div
+          key={slide.id}
+          className="relative z-10 flex h-full w-full items-center justify-center"
+        >
+          <span className="select-none text-[65px] drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)] transition-transform duration-500 group-hover:scale-110 sm:text-[88px] lg:text-[108px]">
             {slide.visual}
           </span>
-
-          {/* عناصر تعليمية صغيرة */}
-          <span className="absolute bottom-5 left-[12%] rotate-[-12deg] text-2xl opacity-90 sm:text-3xl">
-            ✏️
-          </span>
-
-          <span className="absolute right-[10%] top-4 text-xl text-amber-200 sm:text-3xl">
-            ✧
-          </span>
-
-          <span className="absolute bottom-8 right-[12%] text-lg text-amber-200 sm:text-2xl">
-            ✦
-          </span>
-
-          <span className="absolute left-[28%] top-5 text-lg text-white/70 sm:text-2xl">
-            ✧
-          </span>
         </div>
+
+        <span className="absolute left-[12%] top-[20%] text-xl text-white/50 sm:text-2xl">
+          ✧
+        </span>
+
+        <span className="absolute bottom-[17%] right-[12%] text-2xl text-blue-100/70">
+          ✦
+        </span>
       </div>
 
-      {/* طبقة فصل النص عن الصورة */}
-      <div className="pointer-events-none absolute inset-y-0 right-[34%] w-[25%] bg-gradient-to-l from-transparent to-[#17213d]/25" />
+      {/* فاصل بصري */}
+      <div className="pointer-events-none absolute inset-y-0 right-[32%] w-[20%] bg-gradient-to-l from-transparent to-[#17213d]/25" />
 
-      {/* النص والزر */}
-      <div className="absolute inset-y-0 left-0 z-20 flex w-[61%] flex-col items-center justify-center px-3 text-center sm:px-5">
-        <h1
+      {/* المحتوى */}
+      <div className="relative z-20 flex min-h-[158px] w-[68%] flex-col items-center justify-center px-3 py-5 text-center sm:min-h-[180px] sm:w-[65%] sm:px-6 lg:min-h-[205px]">
+        <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 backdrop-blur-sm">
+          <span className="h-1.5 w-1.5 rounded-full bg-sky-300 shadow-[0_0_10px_rgba(125,211,252,.8)]" />
+          <span className="text-[9px] font-bold tracking-[2px] text-blue-100 sm:text-[10px]">
+            DURANT LEARNING EXPERIENCE
+          </span>
+        </div>
+
+        <h2
           key={`${slide.id}-${isArabic}`}
-          className="max-w-[390px] animate-[heroFade_.5s_ease-out] text-[18px] font-black leading-[1.55] text-white drop-shadow-sm sm:text-[24px] lg:text-[27px]"
+          className="max-w-[420px] text-[16px] font-black leading-[1.6] text-white drop-shadow-sm sm:text-[22px] lg:text-[27px]"
         >
           {isArabic ? slide.arTitle : slide.enTitle}
-        </h1>
+        </h2>
 
-        {/* الخط الذهبي */}
-        <div className="mt-1.5 h-[3px] w-14 rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 sm:mt-2 sm:w-20" />
+        <p className="mt-1 text-[10px] font-medium text-blue-100/75 sm:text-xs">
+          {isArabic
+            ? "رحلتك نحو التفوق تبدأ بخطوة"
+            : "Your journey to excellence starts here"}
+        </p>
 
         <Link
           href={`/grades/${gradeSlug}`}
-          className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 px-4 py-1.5 text-[10px] font-black text-[#17213d] shadow-md shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:mt-3 sm:px-5 sm:py-2 sm:text-xs"
+          className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white px-4 py-2 text-[10px] font-black text-[#17213d] shadow-[0_6px_20px_rgba(0,0,0,.16)] transition duration-300 hover:-translate-y-1 hover:bg-blue-50 hover:shadow-[0_10px_25px_rgba(0,0,0,.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-5 sm:text-xs"
         >
           {isArabic ? slide.arButton : slide.enButton}
-          <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#17213d]/10 text-[10px]">
-            {isArabic ? "◀" : "▶"}
+          <span aria-hidden="true" className="text-sm">
+            {isArabic ? "←" : "→"}
           </span>
         </Link>
 
         <span className="sr-only">{gradeName}</span>
       </div>
 
-      {/* نقاط التنقل */}
+      {/* مؤشرات الشرائح */}
       <div className="absolute bottom-2 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5">
         {slides.map((item, index) => (
           <button
@@ -167,23 +204,23 @@ export default function DashboardHero({
             aria-label={
               isArabic ? `الشريحة ${index + 1}` : `Slide ${index + 1}`
             }
-            aria-current={activeIndex === index}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
+            aria-current={activeIndex === index ? "true" : undefined}
+            className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
               activeIndex === index
-                ? "w-5 bg-amber-300"
-                : "w-1.5 bg-white/60 hover:bg-white"
+                ? "w-6 bg-white"
+                : "w-1.5 bg-white/40 hover:bg-white/80"
             }`}
           />
         ))}
       </div>
 
-      {/* أزرار السابق والتالي */}
-      <div className="absolute bottom-2 left-2 z-30 flex gap-1 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
+      {/* أزرار التنقل */}
+      <div className="absolute bottom-2 left-2 z-30 flex gap-1.5">
         <button
           type="button"
           onClick={() => changeSlide(-1)}
           aria-label={isArabic ? "الشريحة السابقة" : "Previous slide"}
-          className="flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-black/20 text-xs text-white backdrop-blur-sm transition hover:bg-white/20"
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-sm text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
         >
           {isArabic ? "→" : "←"}
         </button>
@@ -192,7 +229,7 @@ export default function DashboardHero({
           type="button"
           onClick={() => changeSlide(1)}
           aria-label={isArabic ? "الشريحة التالية" : "Next slide"}
-          className="flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-black/20 text-xs text-white backdrop-blur-sm transition hover:bg-white/20"
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-sm text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
         >
           {isArabic ? "←" : "→"}
         </button>
