@@ -10,8 +10,8 @@ import DashboardHero from "@/components/DashboardHero";
 import XPPodium from "@/components/XPPodium";
 import DurantChallengePortal from "@/components/DurantChallengePortal";
 import { useLanguage } from "@/components/ThemeProvider";
-
 import DurantWorldExperience from "@/components/DurantWorldExperience";
+
 const gradeNames: Record<string, { ar: string; en: string }> = {
   "first-prep": { ar: "الصف الأول الإعدادي", en: "First Preparatory Grade" },
   "second-prep": { ar: "الصف الثاني الإعدادي", en: "Second Preparatory Grade" },
@@ -556,27 +556,146 @@ export default function Dashboard() {
 
   const unreadNotifications = notifications.filter((item) => !item.is_read).length;
 
+  // FUTURE GENERATION LOADING EXPERIENCE
   if (!languageReady || loading) {
     return (
       <main
         dir={direction}
-        className="flex min-h-screen items-center justify-center bg-[#f1f3fb] px-4"
+        className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden bg-[#f1f3fb] px-5"
+        aria-live="polite"
+        aria-busy="true"
       >
-        <div className="text-center">
-          <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-[26px] bg-[#17213d] text-4xl font-black text-amber-400 shadow-2xl shadow-blue-950/20">
-            D
-            <span className="absolute -end-1 -top-1 h-5 w-5 animate-ping rounded-full bg-amber-400/60" />
-          </div>
-          <h1 className="mt-4 text-3xl font-black tracking-[0.25em] text-[#17213d]">
-            DURANT
-          </h1>
-          <p className="mt-3 text-sm text-slate-500">
-            {t("جاري تجهيز عالمك التعليمي...", "Preparing your learning world...")}
-          </p>
-          <div className="mx-auto mt-5 h-1.5 w-40 overflow-hidden rounded-full bg-slate-200">
-            <div className="h-full w-1/2 animate-pulse rounded-full bg-gradient-to-r from-blue-500 to-violet-500" />
-          </div>
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-32 -top-32 h-80 w-80 rounded-full bg-blue-200/30 blur-[90px]" />
+          <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-indigo-200/30 blur-[100px]" />
+
+          <div
+            className="absolute inset-0 opacity-[0.24]"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(23,33,61,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(23,33,61,0.045) 1px, transparent 1px)",
+              backgroundSize: "42px 42px",
+            }}
+          />
+
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/60 to-transparent" />
         </div>
+
+        <div className="relative z-10 w-full max-w-md text-center">
+          <div className="relative mx-auto flex h-48 w-48 items-center justify-center">
+            <div className="absolute inset-2 rounded-full border border-blue-300/30" />
+
+            <div className="absolute inset-4 rounded-full border border-dashed border-blue-400/30 motion-safe:animate-[spin_24s_linear_infinite]" />
+
+            <div className="absolute inset-7 rounded-full border border-[#17213d]/10" />
+
+            <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-blue-500/80 motion-safe:animate-spin" />
+
+            <div className="absolute inset-3 rounded-full border-2 border-transparent border-b-indigo-400/70 motion-safe:animate-[spin_8s_linear_infinite_reverse]" />
+
+            <div className="relative flex h-24 w-24 items-center justify-center rounded-[30px] border border-white/20 bg-[#17213d] shadow-[0_20px_65px_rgba(23,33,61,0.28)]">
+              <div className="absolute inset-1 rounded-[26px] border border-white/10" />
+
+              <svg
+                viewBox="0 0 100 100"
+                className="relative h-16 w-16"
+                fill="none"
+                aria-label="DURANT"
+                role="img"
+              >
+                <path
+                  d="M24 15 H49 C72 15 86 29 86 50 C86 71 72 85 49 85 H24 Z"
+                  stroke="#FFFFFF"
+                  strokeWidth="9"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M43 35 H50 C60 35 66 41 66 50 C66 59 60 65 50 65 H43"
+                  stroke="#60A5FA"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                />
+                <circle cx="24" cy="15" r="5" fill="#60A5FA" />
+              </svg>
+
+              <span className="absolute -right-2 -top-2 h-5 w-5 rounded-full border-[3px] border-[#f1f3fb] bg-blue-500 shadow-lg" />
+            </div>
+
+            <span className="absolute left-4 top-12 h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_14px_#60a5fa] motion-safe:animate-pulse" />
+            <span className="absolute bottom-9 right-5 h-2.5 w-2.5 rounded-full bg-indigo-400 shadow-[0_0_14px_#818cf8] motion-safe:animate-pulse" />
+            <span className="absolute right-7 top-5 h-1.5 w-1.5 rounded-full bg-sky-400" />
+          </div>
+
+          <div className="-mt-1">
+            <h1 className="text-[38px] font-black tracking-[0.27em] text-[#17213d]">
+              DURANT
+            </h1>
+
+            <div className="mx-auto mt-2 flex items-center justify-center gap-3">
+              <span className="h-px w-10 bg-gradient-to-r from-transparent to-blue-400" />
+              <span className="text-[9px] font-black tracking-[0.38em] text-blue-600">
+                NEXT GENERATION LEARNING
+              </span>
+              <span className="h-px w-10 bg-gradient-to-l from-transparent to-blue-400" />
+            </div>
+          </div>
+
+          <div className="mt-9 rounded-[26px] border border-white/80 bg-white/75 p-6 shadow-[0_20px_70px_rgba(23,33,61,0.07)] backdrop-blur-xl">
+            <div className="flex items-center justify-center gap-2">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-60 motion-safe:animate-ping" />
+                <span className="relative h-2.5 w-2.5 rounded-full bg-blue-600" />
+              </span>
+
+              <p className="text-[10px] font-black tracking-[0.22em] text-[#17213d]">
+                SYSTEM INITIALIZING
+              </p>
+            </div>
+
+            <h2 className="mt-4 text-lg font-black text-[#17213d]">
+              {t("جاري تجهيز عالمك التعليمي", "Preparing Your Learning World")}
+            </h2>
+
+            <p className="mt-2 text-xs leading-6 text-slate-500">
+              {t(
+                "نجهز مساحتك ونستدعي بيانات رحلتك التعليمية...",
+                "Preparing your space and retrieving your learning data..."
+              )}
+            </p>
+
+            <div className="relative mt-6 h-1.5 overflow-hidden rounded-full bg-[#e9edf7]">
+              <div className="absolute inset-y-0 w-1/3 rounded-full bg-gradient-to-r from-blue-400 via-blue-600 to-indigo-500 motion-safe:animate-[durant-loading_1.5s_ease-in-out_infinite]" />
+            </div>
+
+            <div className="mt-4 flex items-center justify-between">
+              <span className="text-[9px] font-bold tracking-wider text-slate-400">
+                DURANT CORE
+              </span>
+              <span className="text-[9px] font-black tracking-wider text-blue-600">
+                CONNECTING...
+              </span>
+            </div>
+          </div>
+
+          <p className="mt-7 text-[9px] font-bold tracking-[0.25em] text-slate-400">
+            LEARN · ACHIEVE · EVOLVE
+          </p>
+
+          <p className="mt-2 text-[9px] text-slate-400">
+            {t("تجربة تعليمية من جيل جديد", "A New Generation of Learning")}
+          </p>
+        </div>
+
+        <style jsx>{`
+          @keyframes durant-loading {
+            0% {
+              transform: translateX(-120%);
+            }
+            100% {
+              transform: translateX(420%);
+            }
+          }
+        `}</style>
       </main>
     );
   }
@@ -866,43 +985,43 @@ export default function Dashboard() {
 
               <DurantWorldExperience isArabic={isArabic} />
 
-{/* DURANT TIME MACHINE */}
-<section className="relative mt-6 overflow-hidden rounded-[28px] border border-[#263b67] bg-[#101a35] p-5 text-white shadow-[0_18px_50px_rgba(23,33,61,0.18)] sm:p-8">
-  <div className="pointer-events-none absolute -end-20 -top-24 h-64 w-64 rounded-full bg-blue-500/20 blur-[70px]" />
-  <div className="pointer-events-none absolute -bottom-24 -start-16 h-56 w-56 rounded-full bg-violet-500/20 blur-[70px]" />
+              {/* DURANT TIME MACHINE */}
+              <section className="relative mt-6 overflow-hidden rounded-[28px] border border-[#263b67] bg-[#101a35] p-5 text-white shadow-[0_18px_50px_rgba(23,33,61,0.18)] sm:p-8">
+                <div className="pointer-events-none absolute -end-20 -top-24 h-64 w-64 rounded-full bg-blue-500/20 blur-[70px]" />
+                <div className="pointer-events-none absolute -bottom-24 -start-16 h-56 w-56 rounded-full bg-violet-500/20 blur-[70px]" />
 
-  <div className="relative z-10 flex flex-col items-center gap-5 text-center sm:flex-row sm:text-start">
-    <div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-300/10 text-5xl shadow-[0_0_45px_rgba(34,211,238,0.15)]">
-      ⏳
-      <span className="absolute inset-2 animate-[spin_12s_linear_infinite] rounded-full border border-dashed border-cyan-200/40" />
-    </div>
+                <div className="relative z-10 flex flex-col items-center gap-5 text-center sm:flex-row sm:text-start">
+                  <div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-300/10 text-5xl shadow-[0_0_45px_rgba(34,211,238,0.15)]">
+                    ⏳
+                    <span className="absolute inset-2 animate-[spin_12s_linear_infinite] rounded-full border border-dashed border-cyan-200/40" />
+                  </div>
 
-    <div className="min-w-0 flex-1">
-      <p className="text-[10px] font-black tracking-[0.3em] text-cyan-300">
-        DURANT · TIME MACHINE
-      </p>
-      <h2 className="mt-2 text-2xl font-black sm:text-3xl">
-        {t("هل أنت مستعد للسفر عبر الزمن؟", "Ready to Travel Through Time?")}
-      </h2>
-      <p className="mt-2 text-xs leading-7 text-blue-100/70 sm:text-sm">
-        {t(
-          "اكتشف الحضارات والأحداث التاريخية، وانطلق في رحلة مختلفة لاستكشاف الماضي.",
-          "Discover civilizations and historical events in a new journey through the past."
-        )}
-      </p>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[10px] font-black tracking-[0.3em] text-cyan-300">
+                      DURANT · TIME MACHINE
+                    </p>
+                    <h2 className="mt-2 text-2xl font-black sm:text-3xl">
+                      {t("هل أنت مستعد للسفر عبر الزمن؟", "Ready to Travel Through Time?")}
+                    </h2>
+                    <p className="mt-2 text-xs leading-7 text-blue-100/70 sm:text-sm">
+                      {t(
+                        "اكتشف الحضارات والأحداث التاريخية، وانطلق في رحلة مختلفة لاستكشاف الماضي.",
+                        "Discover civilizations and historical events in a new journey through the past."
+                      )}
+                    </p>
 
-      <Link
-        href="/time-machine"
-        className="mt-5 inline-flex items-center gap-3 rounded-xl border border-cyan-200/30 bg-cyan-300 px-6 py-3 text-xs font-black text-[#101a35] shadow-lg shadow-cyan-950/20 transition duration-300 hover:-translate-y-1 hover:bg-white"
-      >
-        {t("ابدأ الرحلة عبر الزمن", "ENTER THE TIME MACHINE")}
-        <span className="text-lg">←</span>
-      </Link>
-    </div>
-  </div>
-</section>
+                    <Link
+                      href="/time-machine"
+                      className="mt-5 inline-flex items-center gap-3 rounded-xl border border-cyan-200/30 bg-cyan-300 px-6 py-3 text-xs font-black text-[#101a35] shadow-lg shadow-cyan-950/20 transition duration-300 hover:-translate-y-1 hover:bg-white"
+                    >
+                      {t("ابدأ الرحلة عبر الزمن", "ENTER THE TIME MACHINE")}
+                      <span className="text-lg">←</span>
+                    </Link>
+                  </div>
+                </div>
+              </section>
 
-      {/* DASHBOARD INTRO */}
+              {/* DASHBOARD INTRO */}
               <section className="mt-6 flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-black tracking-[0.22em] text-blue-600">
@@ -1163,17 +1282,14 @@ export default function Dashboard() {
                       <div className="relative mx-auto flex h-28 w-36 items-center justify-center">
                         <div className="absolute h-24 w-24 rounded-full bg-amber-300/30 blur-2xl" />
 
-                        {/* Back coin */}
                         <div className="absolute h-[76px] w-[76px] translate-x-5 translate-y-2 rounded-full border-[5px] border-[#a66c12] bg-gradient-to-br from-[#ffe99a] via-[#d99a25] to-[#9b6415] shadow-[0_9px_16px_rgba(120,75,10,0.25)]" />
 
-                        {/* Front coin */}
                         <div className="absolute flex h-[82px] w-[82px] -translate-x-3 -translate-y-1 items-center justify-center rounded-full border-[5px] border-[#f8df91] bg-gradient-to-br from-[#fff4b8] via-[#efc34f] to-[#bd811c] shadow-[inset_0_3px_7px_rgba(255,255,255,0.75),0_10px_20px_rgba(120,75,10,0.25)]">
                           <div className="flex h-[60px] w-[60px] items-center justify-center rounded-full border-2 border-[#bd811c]/70 text-4xl font-black text-[#986214] shadow-inner">
                             D
                           </div>
                         </div>
 
-                        {/* Coin shine */}
                         <div className="absolute left-[38%] top-3 h-3 w-8 rotate-[-35deg] rounded-full bg-white/60 blur-[2px]" />
                       </div>
 
