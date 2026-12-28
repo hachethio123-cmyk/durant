@@ -10,7 +10,6 @@ import DashboardHero from "@/components/DashboardHero";
 import XPPodium from "@/components/XPPodium";
 import DurantChallengePortal from "@/components/DurantChallengePortal";
 import { useLanguage } from "@/components/ThemeProvider";
-import DurantWorldExperience from "@/components/DurantWorldExperience";
 
 const gradeNames: Record<string, { ar: string; en: string }> = {
   "first-prep": { ar: "الصف الأول الإعدادي", en: "First Preparatory Grade" },
@@ -983,8 +982,6 @@ export default function Dashboard() {
                 </div>
               </section>
 
-              <DurantWorldExperience isArabic={isArabic} />
-
 
               {/* DASHBOARD INTRO */}
               <section className="mt-6 flex flex-wrap items-end justify-between gap-3">
@@ -1375,5 +1372,6 @@ export default function Dashboard() {
     </main>
   );
 }
+
 
 
