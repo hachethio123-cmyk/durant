@@ -99,8 +99,11 @@ export default function DurantWelcome({
           </p>
 
           <h1
-            className="cinema-wordmark mt-3 text-5xl font-black tracking-[0.16em] sm:text-7xl"
-            aria-label="DURANT"
+  dir="ltr"
+  lang="en"
+  style={{ direction: "ltr", unicodeBidi: "isolate" }}
+  className="cinema-wordmark mt-3 text-5xl font-black tracking-[0.16em] sm:text-7xl"
+  aria-label="DURANT"
           >
             {letters.map((letter, index) => (
               <span
