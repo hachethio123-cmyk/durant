@@ -51,6 +51,7 @@ export default function DurantWelcome({
   language,
 }: DurantWelcomeProps) {
   const isArabic = language === "ar";
+
   const [stage, setStage] = useState(0);
   const [visible, setVisible] = useState(true);
 
@@ -81,7 +82,7 @@ export default function DurantWelcome({
 
       <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
 
-        {/* DURANT BRAND */}
+        {/* BRAND */}
 
         <div className="cinema-brand mb-10">
           <div className="cinema-logo mx-auto flex h-20 w-20 items-center justify-center rounded-3xl border border-[#d5ad5b]/40 bg-[#d5ad5b]/10">
@@ -99,7 +100,7 @@ export default function DurantWelcome({
           </h1>
         </div>
 
-        {/* CINEMATIC SCENES */}
+        {/* INTRO SCENES */}
 
         {stage < scenes.length ? (
           <section className="cinema-scene mx-auto flex min-h-[300px] max-w-4xl flex-col items-center justify-center px-3">
@@ -112,10 +113,10 @@ export default function DurantWelcome({
               }`}
             >
               <p className="cinema-top text-xs font-bold tracking-[0.3em] text-[#d5ad5b] sm:text-sm">
-                {isArabic ? scenes[stage].arTop : scenes[stage].enTop}
+                {isArabic
+                  ? scenes[stage].arTop
+                  : scenes[stage].enTop}
               </p>
-
-              {/* TITLE WITH INTERACTIVE LIGHT */}
 
               <div className="cinema-title-wrap mx-auto mt-6 w-fit max-w-full">
                 <h2 className="cinema-title text-3xl font-black leading-relaxed text-white sm:text-5xl md:text-6xl">
@@ -124,7 +125,7 @@ export default function DurantWelcome({
                     : scenes[stage].enTitle}
                 </h2>
 
-                <div className="cinema-light-track" aria-hidden="true">
+                <div className="cinema-light-track">
                   <div className="cinema-light-beam" />
                 </div>
               </div>
@@ -141,7 +142,7 @@ export default function DurantWelcome({
           </section>
         ) : (
 
-          /* FINALE */
+          /* FINAL SCREEN */
 
           <section className="cinema-finale">
             <p className="text-xs font-bold tracking-[0.3em] text-[#d5ad5b]">
@@ -171,7 +172,9 @@ export default function DurantWelcome({
             </div>
 
             <p className="mt-9 text-lg font-bold text-white/80">
-              {isArabic ? "رحلتك تبدأ الآن" : "Your Journey Starts Now"}
+              {isArabic
+                ? "رحلتك تبدأ الآن"
+                : "Your Journey Starts Now"}
             </p>
 
             <button
@@ -186,9 +189,34 @@ export default function DurantWelcome({
           </section>
         )}
 
-        {/* PROGRESS INDICATOR */}
+        {/* SKIP BAR */}
 
-        <div className="mt-10 flex justify-center gap-2">
+        {stage < scenes.length && (
+          <div className="cinema-skip-wrap mt-8 flex items-center justify-center gap-3">
+
+            <div className="cinema-skip-track">
+              <div
+                key={stage}
+                className="cinema-skip-progress"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={onEnter}
+              className="cinema-skip-button"
+              aria-label={isArabic ? "تخطي المقدمة" : "Skip intro"}
+            >
+              {isArabic ? "تخطي" : "SKIP"}
+              <span>»</span>
+            </button>
+
+          </div>
+        )}
+
+        {/* SCENE INDICATOR */}
+
+        <div className="mt-5 flex justify-center gap-2">
           {[0, 1, 2, 3].map((item) => (
             <span
               key={item}
@@ -233,10 +261,6 @@ export default function DurantWelcome({
           animation: cinemaFloat 5s ease-in-out infinite;
         }
 
-        .cinema-scene {
-          position: relative;
-        }
-
         .cinema-text-group {
           width: 100%;
           transition:
@@ -267,12 +291,11 @@ export default function DurantWelcome({
           animation: textEnter 850ms ease 160ms both;
         }
 
-        /* GOLDEN LIGHT BEAM */
+        /* GOLD LIGHT */
 
         .cinema-title-wrap {
           position: relative;
           padding-bottom: 17px;
-          cursor: default;
         }
 
         .cinema-light-track {
@@ -302,16 +325,64 @@ export default function DurantWelcome({
           );
           transform: translateX(-120%);
           animation: goldenSweep 2.4s ease-in-out infinite;
-          will-change: transform;
         }
 
-        .cinema-title-wrap:hover .cinema-light-beam {
-          animation-duration: 1.2s;
+        /* SKIP BUTTON AND PROGRESS */
+
+        .cinema-skip-wrap {
+          direction: ltr;
         }
 
-        .cinema-title-wrap:hover .cinema-light-track {
-          background: rgba(213, 173, 91, 0.25);
+        .cinema-skip-track {
+          width: 150px;
+          height: 3px;
+          overflow: hidden;
+          border-radius: 20px;
+          background: rgba(255,255,255,.15);
         }
+
+        .cinema-skip-progress {
+          width: 100%;
+          height: 100%;
+          border-radius: inherit;
+          background: linear-gradient(
+            90deg,
+            #c49a4d,
+            #fff3c4,
+            #e8c77e
+          );
+          transform: scaleX(0);
+          transform-origin: left;
+          animation: skipProgress 4.1s linear forwards;
+        }
+
+        .cinema-skip-button {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          padding: 8px 16px;
+          border: 1px solid rgba(232,199,126,.4);
+          border-radius: 30px;
+          color: #e8c77e;
+          font-size: 11px;
+          font-weight: 900;
+          background: rgba(213,173,91,.08);
+          cursor: pointer;
+          transition:
+            background 200ms ease,
+            transform 200ms ease;
+        }
+
+        .cinema-skip-button:hover {
+          background: rgba(213,173,91,.2);
+          transform: translateY(-2px);
+        }
+
+        .cinema-skip-button:active {
+          transform: scale(.95);
+        }
+
+        /* OTHER ANIMATIONS */
 
         .cinema-line {
           animation: lineReveal 900ms ease both;
@@ -334,8 +405,10 @@ export default function DurantWelcome({
           box-shadow: 0 10px 35px rgba(213, 173, 91, 0.35);
         }
 
-        .cinema-enter:active {
-          box-shadow: 0 2px 12px rgba(213, 173, 91, 0.2);
+        @keyframes skipProgress {
+          to {
+            transform: scaleX(1);
+          }
         }
 
         @keyframes goldenSweep {
@@ -432,7 +505,8 @@ export default function DurantWelcome({
           .cinema-finale,
           .cinema-feature,
           .cinema-enter,
-          .cinema-light-beam {
+          .cinema-light-beam,
+          .cinema-skip-progress {
             animation: none !important;
             transition: none !important;
           }
