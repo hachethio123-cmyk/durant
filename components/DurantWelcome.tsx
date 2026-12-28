@@ -8,49 +8,42 @@ type DurantWelcomeProps = {
   language: "ar" | "en";
 };
 
+const scenes = [
+  {
+    arTop: "إنشاء وتطوير",
+    arTitle: "محمد سامح فريد",
+    arBottom: "تصميم وبرمجة منصة DURANT التعليمية",
+    enTop: "CREATED & DEVELOPED BY",
+    enTitle: "Mohamed Sameh Farid",
+    enBottom: "Design and development of DURANT",
+  },
+  {
+    arTop: "المعلم",
+    arTitle: "الأستاذ أمير عبد الناصر",
+    arBottom: "التاريخ والدراسات الاجتماعية",
+    enTop: "TEACHER",
+    enTitle: "Mr. Amir Abdel Nasser",
+    enBottom: "History & Social Studies",
+  },
+  {
+    arTop: "كل رحلة عظيمة تبدأ بفكرة",
+    arTitle: "ومن هنا بدأت DURANT",
+    arBottom:
+      "منصة تعليمية تجمع المعرفة والتفاعل، وتساعد الطالب على متابعة تقدمه.",
+    enTop: "EVERY GREAT JOURNEY STARTS WITH AN IDEA",
+    enTitle: "The DURANT Journey",
+    enBottom:
+      "An educational platform built to make learning interactive and organized.",
+  },
+];
+
 const features = [
-  {
-    icon: "📚",
-    ar: "الدروس التعليمية",
-    en: "Learning Lessons",
-    descAr: "دروس منظمة في التاريخ والدراسات الاجتماعية.",
-    descEn: "Organized history and social studies lessons.",
-  },
-  {
-    icon: "🏆",
-    ar: "الإنجازات والمستويات",
-    en: "Achievements & Levels",
-    descAr: "حقق الإنجازات وتقدم إلى مستويات جديدة.",
-    descEn: "Unlock achievements and reach new levels.",
-  },
-  {
-    icon: "🪙",
-    ar: "العملات الذهبية",
-    en: "Gold Coins",
-    descAr: "احصل على المكافآت مع تقدمك في التعلم.",
-    descEn: "Earn rewards as you learn.",
-  },
-  {
-    icon: "📊",
-    ar: "متابعة التقدم",
-    en: "Learning Progress",
-    descAr: "تابع تطور مستواك وإنجازاتك.",
-    descEn: "Track your learning progress.",
-  },
-  {
-    icon: "📝",
-    ar: "الاختبارات",
-    en: "Exams",
-    descAr: "اختبر معلوماتك واكتشف مستواك.",
-    descEn: "Test your knowledge and discover your level.",
-  },
-  {
-    icon: "🌍",
-    ar: "تجربة تعليمية تفاعلية",
-    en: "Interactive Experience",
-    descAr: "عالم تعليمي يجمع التعلم والتحفيز.",
-    descEn: "An educational world built around learning.",
-  },
+  ["📚", "الدروس التعليمية", "Learning Lessons"],
+  ["📝", "الاختبارات والتقييم", "Tests & Assessment"],
+  ["🏆", "الإنجازات والمستويات", "Achievements & Levels"],
+  ["🪙", "العملات والمكافآت", "Coins & Rewards"],
+  ["📊", "متابعة التقدم", "Learning Progress"],
+  ["🌍", "عالم تعليمي تفاعلي", "Interactive Learning World"],
 ];
 
 export default function DurantWelcome({
@@ -63,56 +56,29 @@ export default function DurantWelcome({
   useEffect(() => {
     if (stage >= 3) return;
 
-    const durations = [3200, 3000, 4000];
-
     const timer = window.setTimeout(() => {
-      setStage((current) => Math.min(current + 1, 3));
-    }, durations[stage]);
+      setStage((current) => current + 1);
+    }, [3800, 3800, 4400][stage]);
 
     return () => window.clearTimeout(timer);
   }, [stage]);
 
-  const content = [
-    {
-      eyebrow: isArabic ? "صناعة وتطوير" : "CREATED & DEVELOPED BY",
-      title: isArabic ? "محمد سامح فريد" : "Mohamed Sameh Farid",
-      description: isArabic
-        ? "تطوير وبرمجة منصة DURANT التعليمية"
-        : "Development of the DURANT learning platform",
-    },
-    {
-      eyebrow: isArabic ? "المعلم" : "TEACHER",
-      title: isArabic ? "الأستاذ أمير عبد الناصر" : "Mr. Amir Abdel Nasser",
-      description: isArabic
-        ? "التاريخ والدراسات الاجتماعية"
-        : "History & Social Studies",
-    },
-    {
-      eyebrow: isArabic ? "حكاية المنصة" : "OUR STORY",
-      title: isArabic ? "من هنا بدأت DURANT" : "The DURANT Journey",
-      description: isArabic
-        ? "بدأت الفكرة لتقديم تجربة تعليمية تجمع المعرفة والتنظيم والتفاعل، وتساعد الطالب على متابعة رحلته وتحقيق أهدافه."
-        : "DURANT began with an idea: creating an organized and interactive learning experience that helps students follow their progress and achieve their goals.",
-    },
-  ];
-
   return (
     <main
       dir={isArabic ? "rtl" : "ltr"}
-      className="durant-intro fixed inset-0 z-[99999] flex min-h-screen items-center justify-center overflow-y-auto bg-[#101a34] px-5 py-10 text-white"
+      className="durant-cinematic fixed inset-0 z-[99999] flex min-h-screen items-center justify-center overflow-y-auto bg-[#101a34] px-5 py-10 text-white"
     >
-      <div className="intro-decoration" aria-hidden="true" />
+      <div className="cinema-background" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
-        <div className="mb-7 flex flex-col items-center">
-          <div className="intro-logo flex h-20 w-20 items-center justify-center rounded-3xl border border-[#d5ad5b]/40 bg-[#d5ad5b]/10">
+        <div className="cinema-brand mb-10">
+          <div className="cinema-logo mx-auto flex h-20 w-20 items-center justify-center rounded-3xl border border-[#d5ad5b]/40 bg-[#d5ad5b]/10">
             <span className="text-6xl font-black text-[#e8c77e]">D</span>
           </div>
 
-          <p className="mt-5 text-[10px] font-bold tracking-[0.5em] text-[#d5ad5b]">
+          <p className="mt-5 text-[10px] font-bold tracking-[0.55em] text-[#d5ad5b]">
             THE WORLD OF
           </p>
-
           <h1 className="mt-2 text-5xl font-black tracking-[0.16em] sm:text-7xl">
             DURANT
           </h1>
@@ -121,135 +87,206 @@ export default function DurantWelcome({
         {stage < 3 ? (
           <section
             key={stage}
-            className="intro-stage mx-auto flex min-h-[270px] max-w-3xl flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/[0.04] px-6 py-10"
+            className="cinema-scene mx-auto flex min-h-[280px] max-w-4xl flex-col items-center justify-center px-3"
           >
-            <span className="text-xs font-bold tracking-[0.25em] text-[#d5ad5b]">
-              {content[stage].eyebrow}
-            </span>
+            <div className="cinema-line mb-7 h-px w-24 bg-[#d5ad5b]/70" />
 
-            <h2 className="mt-7 text-3xl font-black leading-relaxed text-[#f1d89f] sm:text-5xl">
-              {content[stage].title}
-            </h2>
-
-            <div className="my-5 h-px w-24 bg-[#d5ad5b]/60" />
-
-            <p className="max-w-xl text-sm leading-8 text-white/65 sm:text-base">
-              {content[stage].description}
+            <p className="cinema-top text-xs font-bold tracking-[0.3em] text-[#d5ad5b] sm:text-sm">
+              {isArabic ? scenes[stage].arTop : scenes[stage].enTop}
             </p>
 
-            <div className="mt-9 flex gap-2">
-              {[0, 1, 2].map((item) => (
-                <span
-                  key={item}
-                  className={`h-1.5 rounded-full transition-all duration-500 ${
-                    item === stage
-                      ? "w-9 bg-[#e8c77e]"
-                      : "w-3 bg-white/20"
-                  }`}
-                />
-              ))}
-            </div>
+            <h2 className="cinema-title mt-6 text-3xl font-black leading-relaxed text-white sm:text-5xl md:text-6xl">
+              {isArabic ? scenes[stage].arTitle : scenes[stage].enTitle}
+            </h2>
+
+            <p className="cinema-bottom mt-6 max-w-2xl text-sm leading-8 text-white/65 sm:text-base">
+              {isArabic
+                ? scenes[stage].arBottom
+                : scenes[stage].enBottom}
+            </p>
+
+            <div className="cinema-line mt-8 h-px w-24 bg-[#d5ad5b]/70" />
           </section>
         ) : (
-          <section className="intro-stage">
+          <section className="cinema-finale">
             <p className="text-xs font-bold tracking-[0.3em] text-[#d5ad5b]">
               {isArabic ? "اكتشف عالم DURANT" : "DISCOVER DURANT"}
             </p>
 
-            <h2 className="mt-4 text-2xl font-black sm:text-4xl">
-              {isArabic
-                ? "كل ما تحتاجه لرحلة تعليمية أفضل"
-                : "Everything for a Better Learning Journey"}
+            <h2 className="mt-5 text-3xl font-black sm:text-5xl">
+              {isArabic ? "كل إمكانياتك في مكان واحد" : "Everything in One Place"}
             </h2>
 
-            <p className="mt-3 text-sm text-white/55">
-              {isArabic
-                ? "تعلم، أنجز، وتقدم خطوة بعد خطوة."
-                : "Learn, achieve, and progress step by step."}
-            </p>
-
-            <div className="mt-8 grid grid-cols-1 gap-3 text-start sm:grid-cols-2 lg:grid-cols-3">
-              {features.map((feature, index) => (
-                <article
-                  key={feature.en}
-                  className="intro-feature flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.045] p-4"
-                  style={{ animationDelay: `${index * 80}ms` }}
+            <div className="mx-auto mt-9 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {features.map(([icon, ar, en], index) => (
+                <div
+                  key={en}
+                  className="cinema-feature flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.045] p-4 text-start"
+                  style={{ animationDelay: `${index * 120}ms` }}
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#d5ad5b]/10 text-2xl">
-                    {feature.icon}
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-black text-[#f1d89f]">
-                      {isArabic ? feature.ar : feature.en}
-                    </h3>
-                    <p className="mt-1 text-xs leading-6 text-white/55">
-                      {isArabic ? feature.descAr : feature.descEn}
-                    </p>
-                  </div>
-                </article>
+                  <span className="text-3xl">{icon}</span>
+                  <span className="text-sm font-bold text-[#f1d89f]">
+                    {isArabic ? ar : en}
+                  </span>
+                </div>
               ))}
             </div>
+
+            <p className="mt-9 text-lg font-bold text-white/80">
+              {isArabic ? "رحلتك تبدأ الآن" : "Your Journey Starts Now"}
+            </p>
 
             <button
               type="button"
               onClick={onEnter}
-              className="intro-button mt-9 inline-flex min-h-14 w-full max-w-sm items-center justify-center gap-4 rounded-2xl bg-gradient-to-r from-[#c49a4d] via-[#f1d89f] to-[#c49a4d] px-8 py-4 font-black text-[#17213d] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+              className="cinema-enter mt-6 min-h-14 w-full max-w-sm rounded-2xl bg-gradient-to-r from-[#c49a4d] via-[#f1d89f] to-[#c49a4d] px-8 py-4 font-black text-[#17213d] transition-transform duration-200 hover:scale-[1.025] active:scale-[0.98]"
             >
-              {isArabic ? "ادخل إلى عالم DURANT" : "ENTER DURANT"}
-              <span className="text-xl">{isArabic ? "←" : "→"}</span>
+              {isArabic ? "ادخل إلى عالم DURANT ←" : "ENTER DURANT →"}
             </button>
           </section>
         )}
 
-        <p className="mt-8 text-[9px] font-bold tracking-[0.35em] text-white/30">
+        <div className="mt-10 flex justify-center gap-2">
+          {[0, 1, 2, 3].map((item) => (
+            <span
+              key={item}
+              className={`h-1 rounded-full transition-all duration-500 ${
+                item === stage
+                  ? "w-9 bg-[#e8c77e]"
+                  : "w-3 bg-white/20"
+              }`}
+            />
+          ))}
+        </div>
+
+        <p className="mt-6 text-[9px] font-bold tracking-[0.4em] text-white/30">
           A NEW LEARNING EXPERIENCE
         </p>
       </div>
 
       <style jsx global>{`
-        .durant-intro {
+        .durant-cinematic {
           isolation: isolate;
         }
 
-        .intro-decoration {
+        .cinema-background {
           position: absolute;
           inset: 0;
           pointer-events: none;
-          opacity: 0.5;
           background:
             radial-gradient(
-              circle at 50% 40%,
+              ellipse at 50% 45%,
               rgba(213, 173, 91, 0.12),
-              transparent 48%
+              transparent 55%
             ),
             linear-gradient(
               135deg,
               rgba(255, 255, 255, 0.025),
-              transparent 60%
+              transparent 65%
             );
         }
 
-        .intro-logo {
-          animation: introFloat 4s ease-in-out infinite;
+        .cinema-logo {
+          animation: cinemaFloat 4s ease-in-out infinite;
         }
 
-        .intro-stage {
-          animation: introAppear 650ms ease both;
+        .cinema-scene {
+          animation: sceneEnter 850ms cubic-bezier(.2,.8,.2,1) both;
         }
 
-        .intro-feature {
-          animation: introAppear 500ms ease both;
+        .cinema-top {
+          animation: textEnter 900ms cubic-bezier(.2,.8,.2,1) both;
         }
 
-        .intro-button {
-          box-shadow: 0 8px 30px rgba(213, 173, 91, 0.17);
+        .cinema-title {
+          animation: titleEnter 1000ms cubic-bezier(.2,.8,.2,1) 120ms both;
         }
 
-        @keyframes introAppear {
+        .cinema-bottom {
+          animation: textEnter 1000ms cubic-bezier(.2,.8,.2,1) 260ms both;
+        }
+
+        .cinema-line {
+          animation: lineReveal 900ms ease both;
+        }
+
+        .cinema-finale {
+          animation: sceneEnter 900ms cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .cinema-feature {
+          animation: featureEnter 700ms cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .cinema-enter {
+          box-shadow: 0 8px 32px rgba(213, 173, 91, 0.2);
+          animation: buttonReveal 800ms ease 500ms both;
+        }
+
+        @keyframes sceneEnter {
           from {
             opacity: 0;
-            transform: translateY(14px);
+            transform: translateX(35px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        @keyframes textEnter {
+          0% {
+            opacity: 0;
+            transform: translateX(85px);
+          }
+          20% {
+            opacity: 1;
+            transform: translateX(0);
+          }
+          78% {
+            opacity: 1;
+            transform: translateX(0);
+          }
+          100% {
+            opacity: 0;
+            transform: translateX(-55px);
+          }
+        }
+
+        @keyframes titleEnter {
+          0% {
+            opacity: 0;
+            transform: translateX(100px) scale(.96);
+          }
+          20% {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+          }
+          78% {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+          }
+          100% {
+            opacity: 0;
+            transform: translateX(-65px) scale(.98);
+          }
+        }
+
+        @keyframes lineReveal {
+          from {
+            opacity: 0;
+            transform: scaleX(.2);
+          }
+          to {
+            opacity: 1;
+            transform: scaleX(1);
+          }
+        }
+
+        @keyframes featureEnter {
+          from {
+            opacity: 0;
+            transform: translateY(18px);
           }
           to {
             opacity: 1;
@@ -257,7 +294,7 @@ export default function DurantWelcome({
           }
         }
 
-        @keyframes introFloat {
+        @keyframes cinemaFloat {
           0%, 100% {
             transform: translateY(0);
           }
@@ -266,10 +303,27 @@ export default function DurantWelcome({
           }
         }
 
+        @keyframes buttonReveal {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .intro-logo,
-          .intro-stage,
-          .intro-feature {
+          .cinema-logo,
+          .cinema-scene,
+          .cinema-top,
+          .cinema-title,
+          .cinema-bottom,
+          .cinema-line,
+          .cinema-finale,
+          .cinema-feature,
+          .cinema-enter {
             animation: none !important;
             transition: none !important;
           }
