@@ -10,20 +10,20 @@ type DurantWelcomeProps = {
 
 const scenes = [
   {
+    arTop: "معلمنا وصاحب الرؤية التعليمية",
+    arTitle: "الأستاذ أمير عبد الناصر",
+    arBottom: "التاريخ والدراسات الاجتماعية",
+    enTop: "OUR TEACHER & EDUCATIONAL VISION",
+    enTitle: "Mr. Amir Abdel Nasser",
+    enBottom: "History & Social Studies",
+  },
+  {
     arTop: "إنشاء وتطوير",
     arTitle: "محمد سامح فريد",
     arBottom: "تصميم وبرمجة منصة DURANT التعليمية",
     enTop: "CREATED & DEVELOPED BY",
     enTitle: "Mohamed Sameh Farid",
     enBottom: "Design and development of DURANT",
-  },
-  {
-    arTop: "المعلم",
-    arTitle: "الأستاذ أمير عبد الناصر",
-    arBottom: "التاريخ والدراسات الاجتماعية",
-    enTop: "TEACHER",
-    enTitle: "Mr. Amir Abdel Nasser",
-    enBottom: "History & Social Studies",
   },
   {
     arTop: "كل رحلة عظيمة تبدأ بفكرة",
@@ -81,9 +81,13 @@ export default function DurantWelcome({
 
       <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
 
+        {/* DURANT BRAND */}
+
         <div className="cinema-brand mb-10">
           <div className="cinema-logo mx-auto flex h-20 w-20 items-center justify-center rounded-3xl border border-[#d5ad5b]/40 bg-[#d5ad5b]/10">
-            <span className="text-6xl font-black text-[#e8c77e]">D</span>
+            <span className="text-6xl font-black text-[#e8c77e]">
+              D
+            </span>
           </div>
 
           <p className="mt-5 text-[10px] font-bold tracking-[0.55em] text-[#d5ad5b]">
@@ -95,8 +99,10 @@ export default function DurantWelcome({
           </h1>
         </div>
 
+        {/* CINEMATIC SCENES */}
+
         {stage < scenes.length ? (
-          <section className="cinema-scene mx-auto flex min-h-[280px] max-w-4xl flex-col items-center justify-center px-3">
+          <section className="cinema-scene mx-auto flex min-h-[300px] max-w-4xl flex-col items-center justify-center px-3">
 
             <div className="cinema-line mb-7 h-px w-24 bg-[#d5ad5b]/70" />
 
@@ -109,9 +115,19 @@ export default function DurantWelcome({
                 {isArabic ? scenes[stage].arTop : scenes[stage].enTop}
               </p>
 
-              <h2 className="cinema-title mt-6 text-3xl font-black leading-relaxed text-white sm:text-5xl md:text-6xl">
-                {isArabic ? scenes[stage].arTitle : scenes[stage].enTitle}
-              </h2>
+              {/* TITLE WITH INTERACTIVE LIGHT */}
+
+              <div className="cinema-title-wrap mx-auto mt-6 w-fit max-w-full">
+                <h2 className="cinema-title text-3xl font-black leading-relaxed text-white sm:text-5xl md:text-6xl">
+                  {isArabic
+                    ? scenes[stage].arTitle
+                    : scenes[stage].enTitle}
+                </h2>
+
+                <div className="cinema-light-track" aria-hidden="true">
+                  <div className="cinema-light-beam" />
+                </div>
+              </div>
 
               <p className="cinema-bottom mt-6 max-w-2xl text-sm leading-8 text-white/65 sm:text-base">
                 {isArabic
@@ -124,13 +140,18 @@ export default function DurantWelcome({
 
           </section>
         ) : (
+
+          /* FINALE */
+
           <section className="cinema-finale">
             <p className="text-xs font-bold tracking-[0.3em] text-[#d5ad5b]">
               {isArabic ? "اكتشف عالم DURANT" : "DISCOVER DURANT"}
             </p>
 
             <h2 className="mt-5 text-3xl font-black sm:text-5xl">
-              {isArabic ? "كل إمكانياتك في مكان واحد" : "Everything in One Place"}
+              {isArabic
+                ? "كل إمكانياتك في مكان واحد"
+                : "Everything in One Place"}
             </h2>
 
             <div className="mx-auto mt-9 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -138,9 +159,10 @@ export default function DurantWelcome({
                 <div
                   key={en}
                   className="cinema-feature flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.045] p-4 text-start"
-                  style={{ animationDelay: `${index * 120}ms` }}
+                  style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <span className="text-3xl">{icon}</span>
+
                   <span className="text-sm font-bold text-[#f1d89f]">
                     {isArabic ? ar : en}
                   </span>
@@ -157,10 +179,14 @@ export default function DurantWelcome({
               onClick={onEnter}
               className="cinema-enter mt-6 min-h-14 w-full max-w-sm rounded-2xl bg-gradient-to-r from-[#c49a4d] via-[#f1d89f] to-[#c49a4d] px-8 py-4 font-black text-[#17213d] transition-transform duration-200 hover:scale-[1.025] active:scale-[0.98]"
             >
-              {isArabic ? "ادخل إلى عالم DURANT ←" : "ENTER DURANT →"}
+              {isArabic
+                ? "ادخل إلى عالم DURANT ←"
+                : "ENTER DURANT →"}
             </button>
           </section>
         )}
+
+        {/* PROGRESS INDICATOR */}
 
         <div className="mt-10 flex justify-center gap-2">
           {[0, 1, 2, 3].map((item) => (
@@ -204,7 +230,7 @@ export default function DurantWelcome({
         }
 
         .cinema-logo {
-          animation: cinemaFloat 4s ease-in-out infinite;
+          animation: cinemaFloat 5s ease-in-out infinite;
         }
 
         .cinema-scene {
@@ -214,9 +240,8 @@ export default function DurantWelcome({
         .cinema-text-group {
           width: 100%;
           transition:
-            opacity 650ms ease,
-            transform 850ms cubic-bezier(.22,.8,.25,1);
-          will-change: transform, opacity;
+            opacity 600ms ease,
+            transform 750ms cubic-bezier(.22,.8,.25,1);
         }
 
         .cinema-visible {
@@ -226,7 +251,7 @@ export default function DurantWelcome({
 
         .cinema-hidden {
           opacity: 0;
-          transform: translateX(-65px);
+          transform: translateX(-55px);
           pointer-events: none;
         }
 
@@ -242,6 +267,52 @@ export default function DurantWelcome({
           animation: textEnter 850ms ease 160ms both;
         }
 
+        /* GOLDEN LIGHT BEAM */
+
+        .cinema-title-wrap {
+          position: relative;
+          padding-bottom: 17px;
+          cursor: default;
+        }
+
+        .cinema-light-track {
+          position: relative;
+          height: 2px;
+          width: 100%;
+          max-width: 460px;
+          margin: 12px auto 0;
+          overflow: hidden;
+          border-radius: 99px;
+          background: rgba(213, 173, 91, 0.12);
+        }
+
+        .cinema-light-beam {
+          position: absolute;
+          inset-block: 0;
+          left: 0;
+          width: 35%;
+          border-radius: 99px;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            #c49a4d,
+            #fff3c4,
+            #e8c77e,
+            transparent
+          );
+          transform: translateX(-120%);
+          animation: goldenSweep 2.4s ease-in-out infinite;
+          will-change: transform;
+        }
+
+        .cinema-title-wrap:hover .cinema-light-beam {
+          animation-duration: 1.2s;
+        }
+
+        .cinema-title-wrap:hover .cinema-light-track {
+          background: rgba(213, 173, 91, 0.25);
+        }
+
         .cinema-line {
           animation: lineReveal 900ms ease both;
         }
@@ -251,18 +322,35 @@ export default function DurantWelcome({
         }
 
         .cinema-feature {
-          animation: featureEnter 700ms ease both;
+          animation: featureEnter 650ms ease both;
         }
 
         .cinema-enter {
           box-shadow: 0 8px 32px rgba(213, 173, 91, 0.2);
-          animation: buttonReveal 800ms ease 500ms both;
+          animation: buttonReveal 800ms ease 400ms both;
+        }
+
+        .cinema-enter:hover {
+          box-shadow: 0 10px 35px rgba(213, 173, 91, 0.35);
+        }
+
+        .cinema-enter:active {
+          box-shadow: 0 2px 12px rgba(213, 173, 91, 0.2);
+        }
+
+        @keyframes goldenSweep {
+          0% {
+            transform: translateX(-120%);
+          }
+          100% {
+            transform: translateX(390%);
+          }
         }
 
         @keyframes textEnter {
           from {
             opacity: 0;
-            transform: translateX(45px);
+            transform: translateX(40px);
           }
           to {
             opacity: 1;
@@ -273,7 +361,7 @@ export default function DurantWelcome({
         @keyframes titleEnter {
           from {
             opacity: 0;
-            transform: translateX(55px) scale(.97);
+            transform: translateX(50px) scale(.97);
           }
           to {
             opacity: 1;
@@ -295,7 +383,7 @@ export default function DurantWelcome({
         @keyframes featureEnter {
           from {
             opacity: 0;
-            transform: translateY(18px);
+            transform: translateY(14px);
           }
           to {
             opacity: 1;
@@ -308,14 +396,14 @@ export default function DurantWelcome({
             transform: translateY(0);
           }
           50% {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
           }
         }
 
         @keyframes buttonReveal {
           from {
             opacity: 0;
-            transform: translateY(12px);
+            transform: translateY(10px);
           }
           to {
             opacity: 1;
@@ -326,7 +414,7 @@ export default function DurantWelcome({
         @keyframes sceneEnter {
           from {
             opacity: 0;
-            transform: translateY(15px);
+            transform: translateY(12px);
           }
           to {
             opacity: 1;
@@ -343,7 +431,8 @@ export default function DurantWelcome({
           .cinema-line,
           .cinema-finale,
           .cinema-feature,
-          .cinema-enter {
+          .cinema-enter,
+          .cinema-light-beam {
             animation: none !important;
             transition: none !important;
           }
