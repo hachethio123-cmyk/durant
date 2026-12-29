@@ -565,8 +565,8 @@ export default function Dashboard() {
         aria-busy="true"
       >
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-32 -top-32 h-80 w-80 rounded-full bg-blue-200/30 blur-[90px]" />
-          <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-indigo-200/30 blur-[100px]" />
+          <div className="absolute left-1/4 top-0 h-64 w-64 rounded-full bg-blue-200/25" />
+          <div className="absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-indigo-200/25" />
 
           <div
             className="absolute inset-0 opacity-[0.24]"
@@ -584,13 +584,13 @@ export default function Dashboard() {
           <div className="relative mx-auto flex h-48 w-48 items-center justify-center">
             <div className="absolute inset-2 rounded-full border border-blue-300/30" />
 
-            <div className="absolute inset-4 rounded-full border border-dashed border-blue-400/30 motion-safe:animate-[spin_24s_linear_infinite]" />
+
 
             <div className="absolute inset-7 rounded-full border border-[#17213d]/10" />
 
-            <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-blue-500/80 motion-safe:animate-spin" />
+            <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-blue-500/80 durant-orbit" />
 
-            <div className="absolute inset-3 rounded-full border-2 border-transparent border-b-indigo-400/70 motion-safe:animate-[spin_8s_linear_infinite_reverse]" />
+
 
             <div className="relative flex h-24 w-24 items-center justify-center rounded-[30px] border border-white/20 bg-[#17213d] shadow-[0_20px_65px_rgba(23,33,61,0.28)]">
               <div className="absolute inset-1 rounded-[26px] border border-white/10" />
@@ -639,7 +639,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="mt-9 rounded-[26px] border border-white/80 bg-white/75 p-6 shadow-[0_20px_70px_rgba(23,33,61,0.07)] backdrop-blur-xl">
+          <div className="mt-9 rounded-[26px] border border-white bg-white/90 p-6 shadow-[0_12px_35px_rgba(23,33,61,0.06)]">
             <div className="flex items-center justify-center gap-2">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-60 motion-safe:animate-ping" />
@@ -686,6 +686,53 @@ export default function Dashboard() {
         </div>
 
         <style jsx>{`
+          .durant-letter {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(9px);
+            animation: durant-letter-in 0.55s ease-out forwards;
+          }
+
+          .durant-logo-draw {
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+            animation: durant-draw 1.5s ease-out 0.2s forwards;
+          }
+
+          .durant-logo-inner {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: durant-draw 1s ease-out 0.9s forwards;
+          }
+
+          .durant-orbit {
+            animation: durant-orbit 5s linear infinite;
+          }
+
+          @keyframes durant-letter-in {
+            to { opacity: 1; transform: translateY(0); }
+          }
+
+          @keyframes durant-draw {
+            to { stroke-dashoffset: 0; }
+          }
+
+          @keyframes durant-orbit {
+            to { transform: rotate(360deg); }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .durant-letter,
+            .durant-logo-draw,
+            .durant-logo-inner,
+            .durant-orbit {
+              animation: none !important;
+              opacity: 1;
+              stroke-dashoffset: 0;
+              transform: none;
+            }
+          }
+
           @keyframes durant-loading {
             0% {
               transform: translateX(-120%);
@@ -1372,6 +1419,7 @@ export default function Dashboard() {
     </main>
   );
 }
+
 
 
 

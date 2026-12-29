@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -698,9 +698,12 @@ export default function SubjectPageClient({
                                     </span>
 
                                     <div className="min-w-0 flex-1">
-                                      <p className="text-sm font-bold leading-6 text-[#17213d]">
+                                      <Link
+                                        href={`/grades/${gradeSlug}/subjects/${subjectKey}/lessons/${lesson.id}`}
+                                        className="block text-sm font-bold leading-6 text-[#17213d] transition hover:text-blue-700"
+                                      >
                                         {isArabic ? lesson.title_ar : lesson.title_en || lesson.title_ar}
-                                      </p>
+                                      </Link>
 
                                       <div className="mt-1 flex flex-wrap items-center gap-2">
                                         {lesson.duration_minutes != null && (
@@ -721,16 +724,14 @@ export default function SubjectPageClient({
 
                                     <div className="flex shrink-0 items-center gap-1">
                                       {lesson.video_url && (
-                                        <a
-                                          href={lesson.video_url}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
+                                        <Link
+                                          href={`/grades/${gradeSlug}/subjects/${subjectKey}/lessons/${lesson.id}/watch`}
                                           aria-label={t("فتح فيديو الدرس", "Open lesson video")}
                                           title={t("مشاهدة الفيديو", "Watch video")}
                                           className="lesson-action flex h-9 w-9 items-center justify-center rounded-xl bg-[#17213d] text-sm text-white shadow-sm hover:bg-blue-800"
                                         >
                                           ▶
-                                        </a>
+                                        </Link>
                                       )}
 
                                       {lesson.attachment_url && (
@@ -780,3 +781,4 @@ export default function SubjectPageClient({
     </main>
   );
 }
+
