@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import Image from "next/image";
@@ -150,7 +150,7 @@ export default function DashboardHero({
       }}
       className="durant-hero group relative isolate w-full overflow-hidden rounded-[26px] border border-white/15 bg-[#101827] shadow-[0_14px_38px_rgba(15,23,42,.16)] outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
     >
-      <div className="relative aspect-[16/7.2] min-h-[205px] w-full overflow-hidden sm:aspect-[16/6.5] sm:min-h-[250px] lg:aspect-[16/5.8] lg:min-h-[290px]">
+      <div className="relative aspect-[4/3] min-h-[320px] w-full overflow-hidden sm:aspect-[16/9] sm:min-h-[380px] lg:aspect-[16/8] lg:min-h-[440px]">
 
         {slides.map((item, index) => (
           <div
@@ -169,7 +169,7 @@ export default function DashboardHero({
               priority={index === 0}
               sizes="100vw"
               quality={78}
-              className="object-cover"
+              className="object-contain"
             />
           </div>
         ))}
@@ -302,3 +302,4 @@ export default function DashboardHero({
     </section>
   );
 }
+
