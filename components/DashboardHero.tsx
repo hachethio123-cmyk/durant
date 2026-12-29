@@ -64,12 +64,11 @@ export default function DashboardHero({
   const slide = slides[activeIndex];
 
   const changeSlide = useCallback((direction: number) => {
-    setActiveIndex((current) => {
-      return (current + direction + slides.length) % slides.length;
-    });
+    setActiveIndex((current) =>
+      (current + direction + slides.length) % slides.length
+    );
   }, []);
 
-  // Automatic slideshow
   useEffect(() => {
     if (paused) return;
 
@@ -80,11 +79,8 @@ export default function DashboardHero({
     return () => window.clearInterval(timer);
   }, [paused]);
 
-  // Stop animations when the tab is hidden
   useEffect(() => {
-    const handleVisibility = () => {
-      setPaused(document.hidden);
-    };
+    const handleVisibility = () => setPaused(document.hidden);
 
     document.addEventListener("visibilitychange", handleVisibility);
 
@@ -93,7 +89,6 @@ export default function DashboardHero({
     };
   }, []);
 
-  // Touch gestures
   function handleTouchStart(event: TouchEvent<HTMLElement>) {
     touchStart.current = event.touches[0]?.clientX ?? null;
   }
@@ -115,7 +110,6 @@ export default function DashboardHero({
     touchStart.current = null;
   }
 
-  // Keyboard navigation
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.key === "ArrowRight") {
       event.preventDefault();
@@ -155,14 +149,13 @@ export default function DashboardHero({
       }}
       className="durant-hero group relative isolate w-full overflow-hidden rounded-[26px] border border-white/15 bg-[#101827] shadow-[0_18px_55px_rgba(15,23,42,.22)] outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
     >
-      {/* Main cinematic banner */}
       <div className="relative h-[380px] w-full overflow-hidden sm:h-[460px] lg:h-[510px] xl:h-[550px]">
 
-        {/* Images */}
+        {/* Full-width images */}
         {slides.map((item, index) => (
           <div
             key={item.id}
-            className={`absolute inset-0 transition-opacity duration-[1100ms] ease-in-out ${
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-[1100ms] ease-in-out ${
               activeIndex === index
                 ? "z-[1] opacity-100"
                 : "z-0 opacity-0"
@@ -175,25 +168,28 @@ export default function DashboardHero({
               fill
               priority={index === 0}
               sizes="100vw"
-              quality={85}
-              className={`object-cover object-center ${
+              quality={90}
+              className={`!absolute !inset-0 !h-full !w-full object-cover ${
                 activeIndex === index ? "durant-image-active" : ""
               }`}
+              style={{
+                objectFit: "cover",
+                objectPosition: "center center",
+              }}
             />
           </div>
         ))}
 
-        {/* Cinematic lighting */}
+        {/* Cinematic overlays */}
         <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#07101f]/85 via-[#101827]/15 to-black/15" />
 
-        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#07101f]/30 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#07101f]/35 via-transparent to-transparent" />
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-40 bg-gradient-to-t from-[#07101f]/45 to-transparent" />
 
-        {/* Decorative light */}
         <div className="pointer-events-none absolute -right-24 -top-28 z-[3] h-72 w-72 rounded-full bg-[#e8c66b]/10 blur-[90px]" />
 
-        {/* Text content */}
+        {/* Text */}
         <div
           className={`absolute top-8 z-10 max-w-[88%] sm:top-14 ${
             isArabic ? "right-6 sm:right-14" : "left-6 sm:left-14"
@@ -218,11 +214,11 @@ export default function DashboardHero({
           </div>
         </div>
 
-        {/* Grade navigation */}
+        {/* Grade link */}
         <Link
           href={`/grades/${gradeSlug}`}
           aria-label={isArabic ? `الدخول إلى ${gradeName}` : `Open ${gradeName}`}
-          className={`absolute bottom-12 z-20 inline-flex items-center gap-3 rounded-full border border-white/30 bg-[#17213d]/90 px-6 py-3.5 text-xs font-bold text-white shadow-[0_8px_30px_rgba(0,0,0,.3)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#e8c66b]/70 hover:bg-[#263f68] sm:bottom-14 sm:px-8 sm:py-4 sm:text-sm ${
+          className={`absolute bottom-12 z-20 inline-flex items-center gap-3 rounded-full border border-white/30 bg-[#17213d]/90 px-6 py-3.5 text-xs font-bold text-white shadow-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#e8c66b]/70 hover:bg-[#263f68] sm:bottom-14 sm:px-8 sm:py-4 sm:text-sm ${
             isArabic ? "right-6 sm:right-14" : "left-6 sm:left-14"
           }`}
         >
@@ -252,7 +248,7 @@ export default function DashboardHero({
           {isArabic ? "‹" : "›"}
         </button>
 
-        {/* Slide indicators */}
+        {/* Indicators */}
         <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-white/20 bg-black/45 px-4 py-2.5 shadow-lg backdrop-blur-md">
           {slides.map((item, index) => (
             <button
