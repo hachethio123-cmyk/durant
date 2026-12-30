@@ -1,0 +1,286 @@
+﻿===== AUTHENTICATION FILES =====
+
+===== proxy.ts =====
+import type { NextRequest } from "next/server";
+import { updateSession } from "@/lib/supabase/proxy";
+
+export async function proxy(request: NextRequest) {
+  return await updateSession(request);
+}
+
+export const config = {
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+  ],
+};
+
+===== lib\supabase\server.ts =====
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
+
+export async function createClient() {
+  const cookieStore = await cookies();
+
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll();
+        },
+        setAll(cookiesToSet) {
+          try {
+            cookiesToSet.forEach(({ name, value, options }) => {
+              cookieStore.set(name, value, options);
+            });
+          } catch {
+            // Cookie updates are handled by the Next.js proxy.
+          }
+        },
+      },
+    }
+  );
+}
+
+===== app\dashboard\page.tsx =====
+
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "../../lib/supabase";
+import { useLanguage } from "@/components/ThemeProvider";
+
+const grades = [
+  { value: "first-prep", ar: "الصف الأول الإعدادي", en: "First Preparatory Grade" },
+  { value: "second-prep", ar: "الصف الثاني الإعدادي", en: "Second Preparatory Grade" },
+  { value: "third-prep", ar: "الصف الثالث الإعدادي", en: "Third Preparatory Grade" },
+  { value: "first-secondary", ar: "الصف الأول الثانوي", en: "First Secondary Grade" },
+  { value: "second-secondary", ar: "الصف الثاني الثانوي", en: "Second Secondary Grade" },
+  { value: "third-secondary", ar: "الصف الثالث الثانوي", en: "Third Secondary Grade" },
+];
+
+function normalizePhone(value: string) {
+  return value
+    .replace(/[٠-٩]/g, (digit) =>
+      String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+    )
+    .replace(/[۰-۹]/g, (digit) =>
+      String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+    )
+    .replace(/[\s\-()]/g, "");
+}
+
+export default function LoginPage() {
+  const router = useRouter();
+  const { language, languageReady } = useLanguage();
+
+  const isArabic = language === "ar";
+  const direction = isArabic ? "rtl" : "ltr";
+  const t = (ar: string, en: string) => (isArabic ? ar : en);
+
+  const [mode, setMode] = useState<"signup" | "login">("login");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [guardianPhone, setGuardianPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [grade, setGrade] = useState("third-prep");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  function getErrorMessage(error: unknown) {
+    const errorText =
+      error instanceof Error ? error.message.toLowerCase() : "";
+
+    if (
+      errorText.includes("invalid login credentials") ||
+      errorText.includes("invalid credentials")
+    ) {
+      return t(
+        "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+        "Incorrect email or password."
+      );
+    }
+
+    if (errorText.includes("email not confirmed")) {
+      return t(
+        "يرجى تأكيد بريدك الإلكتروني أولًا.",
+        "Please confirm your email address first."
+      );
+    }
+
+    if (errorText.includes("user already registered")) {
+      return t(
+        "هذا البريد الإلكتروني مسجل بالفعل.",
+        "This email address is already registered."
+      );
+    }
+
+    if (errorText.includes("password should be")) {
+      return t(
+        "كلمة المرور لا تستوفي شروط الأمان.",
+        "Your password does not meet the security requirements."
+      );
+    }
+
+    if (
+      errorText.includes("invalid student phone") ||
+      errorText.includes("invalid guardian phone")
+    ) {
+      return t(
+        "رقم الهاتف غير صحيح. تأكد من إدخال الرقم بصيغة صحيحة.",
+        "One of the phone numbers is invalid."
+      );
+    }
+
+    return t(
+      "حدث خطأ، حاول مرة أخرى.",
+      "Something went wrong. Please try again."
+    );
+  }
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setMessage("");
+    setLoading(true);
+
+    try {
+      if (mode === "signup") {
+        if (!name.trim()) {
+          setMessage(t("اكتب اسمك بالكامل.", "Please enter your full name."));
+          return;
+        }
+
+        const normalizedPhone = normalizePhone(phone);
+        const normalizedGuardianPhone = normalizePhone(guardianPhone);
+
+        if (!/^\+?[0-9]{8,15}$/.test(normalizedPhone)) {
+          setMessage(
+            t(
+              "رقم هاتف الطالب غير صحيح. أدخل من 8 إلى 15 رقمًا.",
+              "Enter a valid student phone number (8–15 digits)."
+            )
+          );
+          return;
+        }
+
+        if (!/^\+?[0-9]{8,15}$/.test(normalizedGuardianPhone)) {
+          setMessage(
+            t(
+              "رقم هاتف ولي الأمر غير صحيح. أدخل من 8 إلى 15 رقمًا.",
+              "Enter a valid guardian phone number (8–15 digits)."
+            )
+          );
+          return;
+        }
+
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            data: {
+              full_name: name.trim(),
+              grade,
+              phone_number: normalizedPhone,
+              guardian_phone_number: normalizedGuardianPhone,
+            },
+          },
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          const { error: signOutError } = await supabase.auth.signOut();
+          if (signOutError) throw signOutError;
+        }
+
+        setMode("login");
+        setPassword("");
+        setShowPassword(false);
+
+        setMessage(
+          t(
+            "تم إنشاء حسابك بنجاح. اكتب بريدك الإلكتروني وكلمة المرور لتسجيل الدخول.",
+            "Your account was created successfully. Enter your email and password to log in."
+          )
+        );
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+
+        if (error) throw error;
+
+        router.replace("/dashboard");
+      }
+    } catch (error) {
+      setMessage(getErrorMessage(error));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (!languageReady) {
+    return (
+      <main
+        dir={direction}
+        className="flex min-h-screen items-center justify-center bg-[#f4f6fb] text-[#17213d]"
+      >
+        <div className="text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#17213d] text-2xl font-black text-white shadow-lg">
+            D
+          </div>
+          <p className="mt-4 text-sm font-semibold text-[#64748b]">
+            {t("جارٍ التحميل...", "Loading...")}
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main
+      dir={direction}
+      className="flex min-h-screen items-center justify-center bg-[#f4f6fb] px-4 py-6 text-[#17213d] sm:px-6 sm:py-10"
+    >
+      <div className="grid w-full max-w-6xl overflow-hidden rounded-[28px] border border-[#e7eaf1] bg-white shadow-[0_24px_80px_rgba(23,33,61,0.10)] lg:min-h-[720px] lg:grid-cols-2">
+
+        <section className="relative hidden overflow-hidden bg-[#17213d] px-10 py-12 text-white lg:flex lg:flex-col lg:justify-between xl:px-14">
+          <div className="pointer-events-none absolute -left-28 -top-28 h-80 w-80 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -bottom-40 -right-24 h-[430px] w-[430px] rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute bottom-10 left-10 h-40 w-40 rounded-full bg-white/[0.035] blur-2xl" />
+
+          <div className="relative z-10 flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-2xl font-black">
+              D
+            </div>
+            <div>
+              <p className="text-xl font-black tracking-[0.18em]">
+                DURANT
+              </p>
+              <p className="mt-0.5 text-xs text-white/60">
+                {t("منصة ديورانت التعليمية", "DURANT Educational Platform")}
+
+===== app\admin\page.tsx =====
+
+===== PROFILE DATABASE REFERENCES =====
+
+Path                                                         LineNumber Line                                                                       
+----                                                         ---------- ----                                                                       
+C:\Users\sameh\Desktop\durant\app\api\assistant\route.ts            163       .from("profiles")                                                    
+C:\Users\sameh\Desktop\durant\app\dashboard\page.tsx                369           .from("profiles")                                                
+C:\Users\sameh\Desktop\durant\app\dashboard\page.tsx                370           .select("full_name, grade, gold_coins, xp_points, student_level")
+C:\Users\sameh\Desktop\durant\app\leaderboard\page.tsx               82         .from("profiles")                                                  
+C:\Users\sameh\Desktop\durant\app\leaderboard\page.tsx               83         .select("grade")                                                   
+C:\Users\sameh\Desktop\durant\app\profile\page.tsx                   92           .from("profiles")                                                
+C:\Users\sameh\Desktop\durant\app\profile\page.tsx                   93           .select("id, full_name, grade, created_at")                      
+C:\Users\sameh\Desktop\durant\app\profile\page.tsx                  154         .from("profiles")                                                  
+C:\Users\sameh\Desktop\durant\app\profile\page.tsx                  157         .select("id, full_name, grade, created_at")                        
+C:\Users\sameh\Desktop\durant\components\GradePageClient.tsx        227         .from("profiles")                                                  
+
+
+
